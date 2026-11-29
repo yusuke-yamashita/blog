@@ -15,6 +15,7 @@ description: "System Fixer/バキバキQA/Dirty Tester やまずんの思考と�
 - **[System Fixerに込めた思い](/me/passion_behind_system_fixer)**
 - **[やまずんの目的、ビジョン的、キャリア像的なもの](/me/mvv)**
 - **[私の生きる意味をフィロソファーという遊びにした](/me/philosopher)**
+- **[「私は悪意の容れ物なんです」](/me/vessel_of_malice)**
 
 ### Philosophy
 
