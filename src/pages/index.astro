@@ -57,6 +57,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
               <a
                 href="https://note.com/ranchero_58"
                 target="_blank"
+                rel="noopener noreferrer"
                 class="hover:text-skin-accent underline decoration-dashed"
               >
                 タスマニアデビ男
@@ -123,6 +124,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
             <a
               href="/rss.xml"
               target="_blank"
+              rel="noopener noreferrer"
               aria-label="rss feed"
               title="RSS Feed"
               class="group inline-block"
@@ -156,7 +158,11 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
     const indexLayout = (document.querySelector("#main-content") as HTMLElement)
       ?.dataset?.layout;
     if (indexLayout) {
-      sessionStorage.setItem("backUrl", "/");
+      try {
+        sessionStorage.setItem("backUrl", "/");
+      } catch {
+        // Ignore storage errors in restricted browsing contexts
+      }
     }
   });
 </script>

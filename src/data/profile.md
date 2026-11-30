@@ -7,7 +7,7 @@ title: "やまずんについて"
   
   <span class="text-sm opacity-80">
     Illustrations by 
-    <a href="https://note.com/ranchero_58" target="_blank" class="underline decoration-dashed hover:text-skin-accent">
+    <a href="https://note.com/ranchero_58" target="_blank" rel="noopener noreferrer" class="underline decoration-dashed hover:text-skin-accent">
       タスマニアデビ男
     </a>
   </span>

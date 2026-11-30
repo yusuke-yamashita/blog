@@ -1,7 +1,17 @@
 const primaryColorScheme = ""; // "light" | "dark"
+const VALID_THEMES = new Set(["light", "dark"]);
+
+function getStoredTheme() {
+  try {
+    const stored = localStorage.getItem("theme");
+    return stored && VALID_THEMES.has(stored) ? stored : null;
+  } catch {
+    return null;
+  }
+}
 
 // Get theme data from local storage
-const currentTheme = localStorage.getItem("theme");
+const currentTheme = getStoredTheme();
 
 function getPreferTheme() {
   // return theme value in local storage if it is set
@@ -19,7 +29,11 @@ function getPreferTheme() {
 let themeValue = getPreferTheme();
 
 function setPreference() {
-  localStorage.setItem("theme", themeValue);
+  try {
+    localStorage.setItem("theme", themeValue);
+  } catch {
+    // Ignore storage errors in restricted browsing contexts
+  }
   reflectPreference();
 }
 

@@ -20,14 +20,23 @@ import { SITE } from "@/config";
 }
 
 <script>
-  /* Update Search Praam */
+  /* Update Search Param */
+  function isSafeRelativeUrl(url: string): boolean {
+    return /^\/(?!\/)/.test(url);
+  }
+
   function updateGoBackUrl() {
     const backButton: HTMLAnchorElement | null =
       document.querySelector("#back-button");
 
-    const backUrl = sessionStorage.getItem("backUrl");
+    let backUrl: string | null = null;
+    try {
+      backUrl = sessionStorage.getItem("backUrl");
+    } catch {
+      return;
+    }
 
-    if (backUrl && backButton) {
+    if (backUrl && backButton && isSafeRelativeUrl(backUrl)) {
       backButton.href = backUrl;
     }
   }

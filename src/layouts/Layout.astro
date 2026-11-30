@@ -34,7 +34,7 @@ const structuredData = {
   "@type": "BlogPosting",
   headline: `${title}`,
   image: `${socialImageURL}`,
-  datePublished: `${pubDatetime?.toISOString()}`,
+  ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
   author: [
     {
@@ -44,6 +44,11 @@ const structuredData = {
     },
   ],
 };
+
+const safeStructuredData = JSON.stringify(structuredData).replace(
+  /</g,
+  "\\u003c"
+);
 ---
 
 <!doctype html>
@@ -57,7 +62,6 @@ const structuredData = {
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favgoma.svg" />
     <link rel="canonical" href={canonicalURL} />
-    <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>
     <meta name="title" content={title} />
@@ -101,7 +105,7 @@ const structuredData = {
     <script
       type="application/ld+json"
       is:inline
-      set:html={JSON.stringify(structuredData)}
+      set:html={safeStructuredData}
     />
 
     <!-- Enable RSS feed auto-discovery  -->

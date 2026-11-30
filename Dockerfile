@@ -2,10 +2,9 @@
 FROM node:lts AS base
 WORKDIR /app
 
-# Install pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
-
+# Install pnpm pinned by packageManager in package.json
 COPY package.json pnpm-lock.yaml ./
+RUN corepack enable && corepack prepare --activate
 RUN pnpm install --frozen-lockfile
 
 COPY . .

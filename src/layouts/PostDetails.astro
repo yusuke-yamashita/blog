@@ -79,14 +79,20 @@ const allPosts = posts.map(({ data: { title }, id, filePath }) => ({
 
 const currentPostIndex = allPosts.findIndex(a => a.id === post.id);
 
-const prevPost = currentPostIndex !== 0 ? allPosts[currentPostIndex - 1] : null;
+const prevPost = currentPostIndex > 0 ? allPosts[currentPostIndex - 1] : null;
 const nextPost =
-  currentPostIndex !== allPosts.length ? allPosts[currentPostIndex + 1] : null;
+  currentPostIndex >= 0 && currentPostIndex < allPosts.length - 1
+    ? allPosts[currentPostIndex + 1]
+    : null;
 
 /* ========== X Feedback URL ========== */
 // ▼ 追加: 記事の感想用URL生成
 const currentUrl = new URL(Astro.url.pathname, SITE.website).href;
-const feedbackUrl = `https://twitter.com/intent/tweet?text=@55ymzn%20記事読みました！%0A&url=${currentUrl}`;
+const feedbackParams = new URLSearchParams({
+  text: "@55ymzn 記事読みました！\n",
+  url: currentUrl,
+});
+const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString()}`;
 ---
 
 <Layout {...layoutProps}>
@@ -238,7 +244,7 @@ const feedbackUrl = `https://twitter.com/intent/tweet?text=@55ymzn%20記事読�
       const height =
         document.documentElement.scrollHeight -
         document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
       if (document) {
         const myBar = document.getElementById("myBar");
         if (myBar) {
@@ -293,7 +299,7 @@ const feedbackUrl = `https://twitter.com/intent/tweet?text=@55ymzn%20記事読�
 
       const copyButton = document.createElement("button");
       copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
-      copyButton.innerHTML = copyButtonLabel;
+      copyButton.textContent = copyButtonLabel;
       codeBlock.setAttribute("tabindex", "0");
       codeBlock.appendChild(copyButton);
 

@@ -48,7 +48,11 @@ const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
       document.querySelector("#main-content");
     const backUrl = mainContent?.dataset?.backurl;
     if (backUrl) {
-      sessionStorage.setItem("backUrl", backUrl);
+      try {
+        sessionStorage.setItem("backUrl", backUrl);
+      } catch {
+        // Ignore storage errors in restricted browsing contexts
+      }
     }
   });
 </script>
