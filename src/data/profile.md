@@ -4,7 +4,7 @@ title: "やまずんについて"
 
 <div class="flex flex-col items-center mb-8">
   <img src="/assets/IconYamazun.png" class="rounded-full w-48 h-48 object-cover shadow-lg mb-3" alt="Yusuke Yamashita" />
-  
+
   <span class="text-sm opacity-80">
     Illustrations by 
     <a href="https://note.com/ranchero_58" target="_blank" rel="noopener noreferrer" class="underline decoration-dashed hover:text-skin-accent">
