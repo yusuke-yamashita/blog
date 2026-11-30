@@ -27,29 +27,26 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
   <main id="main-content" data-layout="index">
     <section id="hero" class="pt-8 pb-6">
       {/* メインのコンテナ */}
-      <div
-        class="flex flex-col-reverse justify-between gap-6 sm:flex-row sm:items-center sm:gap-12"
-      >
+      <div class="flex flex-col-reverse justify-between gap-6 sm:flex-row sm:items-center sm:gap-12">
         {/* ▼ 左側のテキストエリア：要素を上から順に配置 */}
         <div class="flex flex-1 flex-col items-start gap-4">
           {/* 1. タイトル & 肩書き */}
           <div>
-            <h1
-              class="text-skin-accent mb-2 text-3xl font-bold tracking-tight whitespace-nowrap sm:text-5xl"
-            >
+            <h1 class="text-skin-accent mb-2 text-3xl font-bold tracking-tight whitespace-nowrap sm:text-5xl">
               I am Yamazun.
             </h1>
             <p class="text-skin-base text-lg font-medium">
-              <strong>System Fixer</strong> / バキバキQA / Dirty Tester / Philosopher
+              <strong>System Fixer</strong> / バキバキQA / Dirty Tester /
+              Philosopher
             </p>
           </div>
 
           {/* 2. 自己紹介文 */}
           <p class="text-skin-base max-w-lg leading-relaxed opacity-90">
-            ソフトウェアテストをルーツに持ちつつ、System Fixerを目指しています。<br
-            />
-            ソフトウェアだけでなく、組織構造や人間関係の不具合もFixします。<br
-            />
+            ソフトウェアテストをルーツに持ちつつ、System Fixerを目指しています。
+            <br />
+            ソフトウェアだけでなく、組織構造や人間関係の不具合もFixします。
+            <br />
             私については Profile と Me にまとめています。
             {/* ▼▼▼ 追加: イラストレータークレジット ▼▼▼ */}
             <span class="mt-2 block text-sm opacity-80">
@@ -61,7 +58,8 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
                 class="hover:text-skin-accent underline decoration-dashed"
               >
                 タスマニアデビ男
-              </a>)
+              </a>
+              )
             </span>
             {/* ▲▲▲ 追加ここまで ▲▲▲ */}
           </p>
@@ -72,14 +70,12 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
           </div>
 
           {/* 4. ソーシャルリンク（一番下に配置） */}
-          {
-            SOCIALS.length > 0 && (
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="me-2 whitespace-nowrap">Social Links:</span>
-                <Socials />
-              </div>
-            )
-          }
+          {SOCIALS.length > 0 && (
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="me-2 whitespace-nowrap">Social Links:</span>
+              <Socials />
+            </div>
+          )}
         </div>
 
         {/* ▼ 画像エリア */}
@@ -89,9 +85,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
             class="border-skin-card h-32 w-32 rounded-full border-4 object-cover shadow-xl sm:h-48 sm:w-48"
             alt="守り神のごま"
           />
-          <span
-            class="text-skin-base mt-3 text-sm font-bold tracking-wider opacity-70"
-          >
+          <span class="text-skin-base mt-3 text-sm font-bold tracking-wider opacity-70">
             守り神のごま
           </span>
         </div>
@@ -100,48 +94,44 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 
     <Hr />
 
-    {
-      featuredPosts.length > 0 && (
-        <>
-          <section id="featured" class="pt-12 pb-6">
-            <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
-            <ul>
-              {featuredPosts.map(data => (
-                <Card variant="h3" {...data} />
-              ))}
-            </ul>
-          </section>
-          {recentPosts.length > 0 && <Hr />}
-        </>
-      )
-    }
-
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <div class="mb-2 flex items-center gap-2">
-            <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
-            <a
-              href="/rss.xml"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="rss feed"
-              title="RSS Feed"
-              class="group inline-block"
-            >
-              <IconRss class="group-hover:fill-skin-accent h-6 w-6 scale-90 opacity-50 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100" />
-            </a>
-          </div>
-
+    {featuredPosts.length > 0 && (
+      <>
+        <section id="featured" class="pt-12 pb-6">
+          <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
           <ul>
-            {recentPosts.map(
-              (data, index) =>
-                index < SITE.postPerIndex && <Card variant="h3" {...data} />
-            )}
+            {featuredPosts.map(data => (
+              <Card variant="h3" {...data} />
+            ))}
           </ul>
         </section>
-      )
-    }
+        {recentPosts.length > 0 && <Hr />}
+      </>
+    )}
+
+    {recentPosts.length > 0 && (
+      <section id="recent-posts" class="pt-12 pb-6">
+        <div class="mb-2 flex items-center gap-2">
+          <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
+          <a
+            href="/rss.xml"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="rss feed"
+            title="RSS Feed"
+            class="group inline-block"
+          >
+            <IconRss class="group-hover:fill-skin-accent h-6 w-6 scale-90 opacity-50 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100" />
+          </a>
+        </div>
+
+        <ul>
+          {recentPosts.map(
+            (data, index) =>
+              index < SITE.postPerIndex && <Card variant="h3" {...data} />
+          )}
+        </ul>
+      </section>
+    )}
 
     <div class="my-8 text-center">
       <LinkButton href="/posts/">

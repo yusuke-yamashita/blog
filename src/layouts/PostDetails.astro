@@ -119,8 +119,10 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
         class:list={[
           "max-sm:hidden",
           { hidden: !SITE.editPost.enabled || hideEditPost },
-        ]}>|</span
+        ]}
       >
+        |
+      </span>
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
     <article
@@ -135,19 +137,20 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
     <EditPost class="sm:hidden" {hideEditPost} {post} />
 
     <ul class="mt-4 mb-8 sm:my-8">
-      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} />)}
+      {tags.map(tag => (
+        <Tag tag={slugifyStr(tag)} tagName={tag} />
+      ))}
     </ul>
 
     <BackToTopButton />
 
     <ShareLinks />
 
-    <div
-      class="border-skin-line bg-skin-card/50 mt-12 rounded-xl border-2 border-dashed p-6 text-center"
-    >
+    <div class="border-skin-line bg-skin-card/50 mt-12 rounded-xl border-2 border-dashed p-6 text-center">
       <p class="mb-4 text-lg font-bold">この記事はいかがでしたか？</p>
       <p class="mb-6 text-sm opacity-90">
-        コメント機能はありません。<br />
+        コメント機能はありません。
+        <br />
         感想やフィードバックはX（Twitter）でやまずん宛に送ってください！
       </p>
 
@@ -168,46 +171,43 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
           fill="none"
           stroke-linecap="round"
           stroke-linejoin="round"
-          ><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path
-            d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path
-            d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg
         >
-        <span class="text-skin-base group-hover:text-skin-accent font-medium"
-          >Xで感想を送る</span
-        >
+          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+          <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+          <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+        </svg>
+        <span class="text-skin-base group-hover:text-skin-accent font-medium">
+          Xで感想を送る
+        </span>
       </a>
     </div>
     <hr class="my-6 border-dashed" />
 
     <div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-      {
-        prevPost && (
-          <a
-            href={getPath(prevPost.id, prevPost.filePath)}
-            class="flex w-full gap-1 hover:opacity-75"
-          >
-            <IconChevronLeft class="inline-block flex-none rtl:rotate-180" />
-            <div>
-              <span>Previous Post</span>
-              <div class="text-sm text-accent/85">{prevPost.title}</div>
-            </div>
-          </a>
-        )
-      }
-      {
-        nextPost && (
-          <a
-            href={getPath(nextPost.id, nextPost.filePath)}
-            class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"
-          >
-            <div>
-              <span>Next Post</span>
-              <div class="text-sm text-accent/85">{nextPost.title}</div>
-            </div>
-            <IconChevronRight class="inline-block flex-none rtl:rotate-180" />
-          </a>
-        )
-      }
+      {prevPost && (
+        <a
+          href={getPath(prevPost.id, prevPost.filePath)}
+          class="flex w-full gap-1 hover:opacity-75"
+        >
+          <IconChevronLeft class="inline-block flex-none rtl:rotate-180" />
+          <div>
+            <span>Previous Post</span>
+            <div class="text-sm text-accent/85">{prevPost.title}</div>
+          </div>
+        </a>
+      )}
+      {nextPost && (
+        <a
+          href={getPath(nextPost.id, nextPost.filePath)}
+          class="flex w-full justify-end gap-1 text-end hover:opacity-75 sm:col-start-2"
+        >
+          <div>
+            <span>Next Post</span>
+            <div class="text-sm text-accent/85">{nextPost.title}</div>
+          </div>
+          <IconChevronRight class="inline-block flex-none rtl:rotate-180" />
+        </a>
+      )}
     </div>
   </main>
   <Footer />

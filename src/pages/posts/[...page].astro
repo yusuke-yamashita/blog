@@ -33,7 +33,9 @@ const { page } = Astro.props;
       </LinkButton>
     </div>
     <ul>
-      {page.data.map(data => <Card {...data} />)}
+      {page.data.map(data => (
+        <Card {...data} />
+      ))}
     </ul>
   </Main>
 
