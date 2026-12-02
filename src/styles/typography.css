@@ -1,20 +1,40 @@
 @plugin "@tailwindcss/typography";
 
 @layer base {
-  /* ===== Override default Tailwind Typography styles ===== */
+  /* ========================================================================
+     Markdown / 記事本文のスタイル (.app-prose)
+     見出しサイズや余白を調整したいときはここを編集してください
+     ======================================================================== */
   .app-prose {
     @apply prose;
 
+    > :first-child {
+      @apply mt-0;
+    }
+
+    /* 見出しの色・余白・サイズ階層 (ページタイトル 28px より一回り小さく整理) */
     h1,
     h2,
     h3,
     h4,
     th {
-      @apply mb-3 text-foreground;
+      @apply text-foreground;
+    }
+
+    h1 {
+      @apply mt-8 mb-4 text-xl leading-snug font-bold;
+    }
+
+    h2 {
+      @apply mt-8 mb-3 text-lg leading-snug font-bold;
     }
 
     h3 {
-      @apply italic;
+      @apply mt-6 mb-2 text-base leading-snug font-semibold not-italic;
+    }
+
+    h4 {
+      @apply mt-5 mb-2 text-base leading-snug font-medium;
     }
 
     p,
@@ -31,6 +51,10 @@
       @apply wrap-break-word text-foreground decoration-dashed underline-offset-4 hover:text-accent focus-visible:no-underline;
     }
 
+    a:where(.btn, .btn-emphasis) {
+      @apply text-foreground no-underline hover:text-accent;
+    }
+
     ul {
       @apply overflow-x-clip;
     }
@@ -40,7 +64,7 @@
     }
 
     hr {
-      @apply border-border;
+      @apply my-8 border-border;
     }
 
     img {
