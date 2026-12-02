@@ -3,6 +3,9 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
+/* ==========================================================================
+   テーマカラー設定（ここを変えるとサイト全体の色が変わります）
+   ========================================================================== */
 :root,
 html[data-theme="light"] {
   --background: #fdfdfd;
@@ -20,10 +23,13 @@ html[data-theme="dark"] {
   --border: #ab4b08;
 }
 
+/* ==========================================================================
+   フォント・デザイントークン設定
+   ========================================================================== */
 @theme inline {
   --font-sans:
-    -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
-    "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo,
+    sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
@@ -54,6 +60,36 @@ html[data-theme="dark"] {
   section,
   footer {
     @apply mx-auto max-w-app px-4;
+  }
+}
+
+/* ==========================================================================
+   共通UIパーツ（サイト全体の見出し・ボタン・リンクをここで一括調整できます）
+   ========================================================================== */
+@layer components {
+  /* 各ページのメインタイトル (Work / Profile / Posts / 記事詳細 など) */
+  .page-title {
+    @apply text-2xl font-bold tracking-tight text-foreground sm:text-[1.75rem];
+  }
+
+  /* トップページのセクション見出し (Featured / Recent Posts) */
+  .section-title {
+    @apply text-xl font-semibold tracking-wide text-foreground sm:text-2xl;
+  }
+
+  /* 標準の枠線ボタン (Read "Me" など) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded border border-border px-4 py-2 text-sm font-medium text-foreground no-underline transition-colors hover:border-accent hover:text-accent;
+  }
+
+  /* 少し強調したい枠線ボタン (Work / ご依頼、お問い合わせ など) */
+  .btn-emphasis {
+    @apply inline-flex items-center justify-center gap-1.5 rounded border border-foreground/40 px-4 py-2 text-sm font-medium text-foreground no-underline transition-colors hover:border-accent hover:text-accent;
+  }
+
+  /* 本文や案内文の破線リンク */
+  .text-link {
+    @apply underline decoration-dashed underline-offset-4 transition-colors hover:text-accent;
   }
 }
 

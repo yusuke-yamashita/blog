@@ -18,7 +18,7 @@ const headerProps = {
 };
 ---
 
-<li class="my-6">
+<li class="my-7 first:mt-0 last:mb-0">
   <a
     href={getPath(id, filePath)}
     class="inline-block text-lg font-medium text-accent decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0"
@@ -29,6 +29,6 @@ const headerProps = {
       <h3 {...headerProps}>{title}</h3>
     )}
   </a>
-  <Datetime {pubDatetime} {modDatetime} {timezone} />
-  <p>{description}</p>
+  <Datetime {pubDatetime} {modDatetime} {timezone} class="mt-1" />
+  <p class="mt-1.5 text-sm leading-relaxed text-foreground/85">{description}</p>
 </li>

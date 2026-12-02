@@ -13,6 +13,7 @@ import { getPath } from "@/utils/getPath";
 import { slugifyStr } from "@/utils/slugify";
 import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
 import IconChevronRight from "@/assets/icons/IconChevronRight.svg";
+import IconBrandX from "@/assets/icons/IconBrandX.svg";
 import { SITE } from "@/config";
 
 export interface Props {
@@ -106,10 +107,7 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
     ]}
     data-pagefind-body
   >
-    <h1
-      transition:name={slugifyStr(title)}
-      class="inline-block text-2xl font-bold text-accent sm:text-3xl"
-    >
+    <h1 transition:name={slugifyStr(title)} class="page-title inline-block">
       {title}
     </h1>
     <div class="my-2 flex items-center gap-2">
@@ -146,9 +144,11 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
 
     <ShareLinks />
 
-    <div class="border-skin-line bg-skin-card/50 mt-12 rounded-xl border-2 border-dashed p-6 text-center">
-      <p class="mb-4 text-lg font-bold">この記事はいかがでしたか？</p>
-      <p class="mb-6 text-sm opacity-90">
+    <div class="mt-12 rounded border border-dashed border-border bg-muted/30 p-6 text-center">
+      <p class="mb-3 text-base font-bold text-foreground">
+        この記事はいかがでしたか？
+      </p>
+      <p class="mb-5 text-sm leading-relaxed text-foreground/85">
         コメント機能はありません。
         <br />
         感想やフィードバックはX（Twitter）でやまずん宛に送ってください！
@@ -158,27 +158,10 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
         href={feedbackUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="bg-skin-card border-skin-line hover:text-skin-accent hover:border-skin-accent group inline-flex items-center gap-2 rounded-full border px-6 py-3 shadow-sm transition-colors"
+        class="btn-emphasis px-5 py-2.5"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="icon-tabler stroke-skin-base group-hover:stroke-skin-accent"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          stroke-width="2"
-          stroke="currentColor"
-          fill="none"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
-          <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
-          <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
-        </svg>
-        <span class="text-skin-base group-hover:text-skin-accent font-medium">
-          Xで感想を送る
-        </span>
+        <IconBrandX class="size-5" />
+        <span>Xで感想を送る</span>
       </a>
     </div>
     <hr class="my-6 border-dashed" />

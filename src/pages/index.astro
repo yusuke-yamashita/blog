@@ -25,51 +25,47 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 <Layout>
   <Header />
   <main id="main-content" data-layout="index">
-    <section id="hero" class="pt-8 pb-6">
+    <section id="hero" class="py-10">
       {/* メインのコンテナ */}
       <div class="flex flex-col-reverse justify-between gap-6 sm:flex-row sm:items-center sm:gap-12">
         {/* ▼ 左側のテキストエリア：要素を上から順に配置 */}
         <div class="flex flex-1 flex-col items-start gap-4">
           {/* 1. タイトル & 肩書き */}
           <div>
-            <h1 class="text-skin-accent mb-2 text-3xl font-bold tracking-tight whitespace-nowrap sm:text-5xl">
+            <h1 class="mb-2 text-3xl font-bold tracking-tight whitespace-nowrap text-foreground sm:text-5xl">
               I am Yamazun.
             </h1>
-            <p class="text-skin-base text-lg font-medium">
+            <p class="text-sm font-medium text-foreground/80">
               <strong>System Fixer</strong> / バキバキQA / Dirty Tester /
               Philosopher
             </p>
           </div>
 
           {/* 2. 自己紹介文 */}
-          <p class="text-skin-base max-w-lg leading-relaxed opacity-90">
+          <p class="max-w-lg leading-relaxed text-foreground">
             ソフトウェアテストをルーツに持ちつつ、System Fixerを目指しています。
             <br />
             ソフトウェアだけでなく、組織構造や人間関係の不具合もFixします。
             <br />
             私については
-            <a
-              href="/profile"
-              class="underline decoration-dashed underline-offset-4 hover:text-accent"
-            >
-              Profile
+            <a href="/profile" class="text-link">
+              {" "}
+              Profile{" "}
             </a>
             と
-            <a
-              href="/me"
-              class="underline decoration-dashed underline-offset-4 hover:text-accent"
-            >
-              Me
+            <a href="/me" class="text-link">
+              {" "}
+              Me{" "}
             </a>
             にまとめています。
             {/* ▼▼▼ 追加: イラストレータークレジット ▼▼▼ */}
-            <span class="mt-2 block text-sm opacity-80">
+            <span class="mt-2 block text-sm opacity-75">
               (Illustrations by
               <a
                 href="https://note.com/ranchero_58"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-skin-accent underline decoration-dashed"
+                class="text-link"
               >
                 タスマニアデビ男
               </a>
@@ -78,9 +74,16 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
             {/* ▲▲▲ 追加ここまで ▲▲▲ */}
           </p>
 
-          {/* 3. ボタンエリア（ここに移動しました） */}
-          <div class="py-2">
-            <LinkButton href="/me"> Read "Me" </LinkButton>
+          {/* 3. ボタンエリア */}
+          <div class="flex flex-wrap items-center gap-3 py-2">
+            <a href="/work" class="btn-emphasis">
+              Work / ご依頼
+              <IconArrowRight class="h-4 w-4 rtl:-rotate-180" />
+            </a>
+            <a href="/me" class="btn">
+              {" "}
+              Read "Me"{" "}
+            </a>
           </div>
 
           {/* 4. ソーシャルリンク（一番下に配置） */}
@@ -96,10 +99,10 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
         <div class="mb-4 flex flex-shrink-0 flex-col items-center sm:mb-0">
           <Image
             src={gomaImg}
-            class="border-skin-card h-32 w-32 rounded-full border-4 object-cover shadow-xl sm:h-48 sm:w-48"
+            class="h-32 w-32 rounded-full border-4 border-border object-cover shadow-xl sm:h-48 sm:w-48"
             alt="守り神のごま"
           />
-          <span class="text-skin-base mt-3 text-sm font-bold tracking-wider opacity-70">
+          <span class="mt-3 text-sm font-bold tracking-wider text-foreground opacity-70">
             守り神のごま
           </span>
         </div>
@@ -110,8 +113,8 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 
     {featuredPosts.length > 0 && (
       <>
-        <section id="featured" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
+        <section id="featured" class="py-10">
+          <h2 class="section-title mb-6">Featured</h2>
           <ul>
             {featuredPosts.map(data => (
               <Card variant="h3" {...data} />
@@ -123,18 +126,18 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
     )}
 
     {recentPosts.length > 0 && (
-      <section id="recent-posts" class="pt-12 pb-6">
-        <div class="mb-2 flex items-center gap-2">
-          <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
+      <section id="recent-posts" class="py-10">
+        <div class="mb-6 flex items-center gap-2">
+          <h2 class="section-title">Recent Posts</h2>
           <a
             href="/rss.xml"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="rss feed"
             title="RSS Feed"
-            class="group inline-block"
+            class="group inline-flex items-center"
           >
-            <IconRss class="group-hover:fill-skin-accent h-6 w-6 scale-90 opacity-50 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100" />
+            <IconRss class="size-5 opacity-50 transition-all duration-300 group-hover:scale-110 group-hover:stroke-accent group-hover:opacity-100" />
           </a>
         </div>
 
@@ -147,7 +150,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
       </section>
     )}
 
-    <div class="my-8 text-center">
+    <div class="pt-2 pb-10 text-center">
       <LinkButton href="/posts/">
         All Posts
         <IconArrowRight class="inline-block rtl:-rotate-180" />
