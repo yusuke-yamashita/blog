@@ -42,24 +42,24 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
           </div>
 
           {/* 2. 自己紹介文 */}
-          <p class="max-w-lg leading-relaxed text-foreground">
-            ソフトウェアテストをルーツに持ちつつ、System Fixerを目指しています。
-            <br />
-            ソフトウェアだけでなく、組織構造や人間関係の不具合もFixします。
-            <br />
-            私については
-            <a href="/profile" class="text-link">
-              {" "}
-              Profile{" "}
-            </a>
-            と
-            <a href="/me" class="text-link">
-              {" "}
-              Me{" "}
-            </a>
-            にまとめています。
+          <div class="max-w-lg space-y-2 text-[15px] leading-relaxed text-foreground">
+            <p>
+              ソフトウェアテストをルーツに持ちつつ、System
+              Fixerを目指しています。ソフトウェアだけでなく、組織構造や人間関係の不具合もFixします。
+            </p>
+            <p>
+              私については{" "}
+              <a href="/profile" class="text-link">
+                Profile
+              </a>{" "}
+              と{" "}
+              <a href="/me" class="text-link">
+                Me
+              </a>{" "}
+              にまとめています。
+            </p>
             {/* ▼▼▼ 追加: イラストレータークレジット ▼▼▼ */}
-            <span class="mt-2 block text-sm opacity-75">
+            <p class="text-sm opacity-75">
               (Illustrations by
               <a
                 href="https://note.com/ranchero_58"
@@ -70,9 +70,9 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
                 タスマニアデビ男
               </a>
               )
-            </span>
+            </p>
             {/* ▲▲▲ 追加ここまで ▲▲▲ */}
-          </p>
+          </div>
 
           {/* 3. ボタンエリア */}
           <div class="flex flex-wrap items-center gap-3 py-2">
