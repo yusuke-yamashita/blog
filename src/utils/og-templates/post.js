@@ -119,6 +119,7 @@ export default async post => {
                 position: "absolute",
                 top: "-1px",
                 right: "-1px",
+                boxSizing: "border-box",
                 border: "4px solid #000",
                 background: "#ecebeb",
                 opacity: "0.9",
@@ -135,6 +136,8 @@ export default async post => {
             type: "div",
             props: {
               style: {
+                position: "relative",
+                boxSizing: "border-box",
                 border: "4px solid #000",
                 background: "#fefbfb",
                 borderRadius: "4px",
@@ -162,6 +165,7 @@ export default async post => {
                         style: {
                           fontSize: 72,
                           fontWeight: "bold",
+                          margin: "1rem 0",
                           maxHeight: "84%",
                           overflow: "hidden",
                         },
