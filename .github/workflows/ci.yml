@@ -46,3 +46,6 @@ jobs:
 
       - name: "🚀 Build the project"
         run: pnpm run build
+
+      - name: "🔗 Check internal links and assets"
+        run: pnpm run check:links
