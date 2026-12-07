@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T08:57:26.636Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Clear\"",
+        "target": {
+          "role": "button",
+          "name": "Clear"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/search.e2e.ts::search::clears%20the%20q%20query%20parameter%20when%20the%20clear%20button%20is%20clicked",
+      "targetId": "mobile",
+      "instructionDigest": "24e6a07b51c6342ff777fe6dc6ea50fac261ae3f6ec516c49e2c0e026178c86a",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "検索欄の「クリア」ボタン（#n3004）を押し、URLのqクエリパラメータと検索テキストボックスが正常にクリアされることを確認しました。",
+    "startPath": "/search?q=WACATE",
+    "endPath": "/search",
+    "endAnchors": [
+      {
+        "role": "textbox",
+        "name": "Search",
+        "placeholder": "Search"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "Search",
+        "placeholder": "Search",
+        "value": "WACATE"
+      },
+      {
+        "role": "link",
+        "name": "WACATE2025年夏のポジションペーパー"
+      },
+      {
+        "text": "しています。 WACATEに求めること. WACATEのよう"
+      },
+      {
+        "role": "link",
+        "name": "⤷ 興味あること",
+        "text": "興味あること"
+      },
+      {
+        "text": "思っています。 このWACATEの前日にも会社"
+      },
+      {
+        "role": "link",
+        "name": "⤷ WACATEに求めること",
+        "text": "WACATEに求めること"
+      },
+      {
+        "text": "WACATEに求めること. WACATEのような楽しい実践の"
+      },
+      {
+        "role": "link",
+        "name": "⤷ WACATEと自分",
+        "text": "WACATEと自分"
+      }
+    ],
+    "endWaitMs": 11209,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

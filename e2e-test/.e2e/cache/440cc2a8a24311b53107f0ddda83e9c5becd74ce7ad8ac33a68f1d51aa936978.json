@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:02:09.912Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"無料ヒアリング\" into textbox \"Search\"",
+        "target": {
+          "role": "textbox",
+          "name": "Search",
+          "placeholder": "Search"
+        },
+        "value": "無料ヒアリング"
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/search.e2e.ts::search::shows%20zero%20results%20when%20searching%20text%20from%20a%20non-blog%20page",
+      "targetId": "mobile",
+      "instructionDigest": "7531923f1b5ccd2f8d72ea31776cecc918c23092dba731ea04e21a7eb2ca78ce",
+      "paramsDigest": "32834f824356c6110bc4a70ade80f823e93f212cd6f1bbef240d906101fe3d58",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "検索欄に「無料ヒアリング」と入力しました。",
+    "startPath": "/search",
+    "endPath": "/search?q=%E7%84%A1%E6%96%99%E3%83%92%E3%82%A2%E3%83%AA%E3%83%B3%E3%82%B0",
+    "endAnchors": [
+      {
+        "role": "textbox",
+        "name": "Search",
+        "placeholder": "Search",
+        "value": "無料ヒアリング"
+      },
+      {
+        "text": "No results for 無料ヒアリング"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "Search",
+        "placeholder": "Search"
+      }
+    ],
+    "endWaitMs": 11725,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

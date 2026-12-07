@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:01:33.193Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Next\"",
+        "target": {
+          "role": "link",
+          "name": "Next"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/posts-navigation.e2e.ts::posts%20navigation::opens%20page%202%20of%20posts%20via%20the%20Next%20pagination%20link",
+      "targetId": "desktop",
+      "instructionDigest": "f7763aa3a419f851179d8322bf4759ab3cd68deb55d7f4c1e4340ceebf7a0206",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "ブログ記事一覧のページネーションの Next リンクをクリックし、正常に2ページ目（/posts/2）へ遷移することを確認しました。パンくずリストも「Posts (page 2)」に切り替わっています。",
+    "startPath": "/posts",
+    "endPath": "/posts/2",
+    "endAnchors": [
+      {
+        "text": "Posts (page 2)"
+      },
+      {
+        "role": "heading",
+        "name": "尊い場所は奇跡で成り立っていないかもしれない"
+      },
+      {
+        "text": "カンファレンスなどのイベントで生まれる「尊い空間」は、決して偶然の奇跡ではなく、関係性が織りなす再現可能な構造であるという考察。特別な場（ハレ）で感じた心地よさを、日常（ケ）の半径5メートルで実践し見出していくためのエッセイです。"
+      },
+      {
+        "role": "heading",
+        "name": "1人目QAの自己投影-誰かの”品質保証”が独立したソースへ変容してしまうとき"
+      },
+      {
+        "text": "1人目QAの成熟過程で起こる組織的な力学についての論考。QAエンジニアのルサンチマンに基づく自己投影や、テストの独立性が引き起こす「ソースとの断絶」を指摘し、対立から統合へ向かうためのシステムリーダーシップの必要性を紐解きます。"
+      },
+      {
+        "role": "heading",
+        "name": "System Fixerについて"
+      },
+      {
+        "text": "System Fixer（システムフィクサー）という専門職の定義や特徴、対象とする領域、行動指針などについてまとめたコンセプト記事です。"
+      },
+      {
+        "role": "heading",
+        "name": "WACATE2025年夏のポジションペーパー"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Posts (page 1)"
+      },
+      {
+        "role": "heading",
+        "name": "集まりに立ち現れるランクと意味"
+      },
+      {
+        "text": "カンファレンスなどの集まりで無自覚に生じる「ランク」や「投影」の違和感を紐解き、役割から離脱してフラットな「ギャザリング」として出会い直すことの価値について綴ります。"
+      },
+      {
+        "role": "heading",
+        "name": "中心のある空間、生命が宿る場：gusuku Ashibinaa Osaka"
+      },
+      {
+        "text": "アールスリーインスティテュートの施設「gusuku Ashibinaa Osaka」が持つ空間の魅力を、クリストファー・アレグザンダーのパターン・ランゲージにおける「生命力」の観点から紐解きます。"
+      },
+      {
+        "role": "heading",
+        "name": "うまく失敗するために成功パターンを脇に置く"
+      },
+      {
+        "text": "友人のポストをきっかけに、「うまく失敗するために必要なこと」をまとめました。早く失敗し、小さく振り返り、許してくれる人と話すこと。そして「成功パターンを脇に置く」ことの重要性について、システム思考の視点から考察します。"
+      },
+      {
+        "role": "heading",
+        "name": "「居心地の悪さ」や「薄ら寒さ」を大切にする"
+      }
+    ],
+    "endWaitMs": 11345,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

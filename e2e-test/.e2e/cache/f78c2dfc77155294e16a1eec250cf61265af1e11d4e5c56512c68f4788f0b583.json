@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:02:06.956Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"WACATE\" into textbox \"Search\"",
+        "target": {
+          "role": "textbox",
+          "name": "Search",
+          "placeholder": "Search"
+        },
+        "value": "WACATE"
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/search.e2e.ts::search::finds%20a%20published%20blog%20post%20and%20syncs%20the%20q%20query%20parameter",
+      "targetId": "mobile",
+      "instructionDigest": "1a1774ee6265b0dfbe4ae0ad31d913a4fe23c55748163936d91c722cb0dfcf20",
+      "paramsDigest": "c288ff7f3f200ae99678adf31e7344a866a4a9dcf5900fd195c98f226418eeec",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "検索欄に \"WACATE\" と入力して検索結果を表示した。",
+    "startPath": "/search",
+    "endPath": "/search",
+    "endAnchors": [
+      {
+        "role": "textbox",
+        "name": "Search",
+        "placeholder": "Search",
+        "value": "WACATE"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "Search",
+        "placeholder": "Search"
+      }
+    ],
+    "endWaitMs": 10186,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

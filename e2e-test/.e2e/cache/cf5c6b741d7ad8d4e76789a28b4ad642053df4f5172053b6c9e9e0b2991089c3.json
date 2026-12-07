@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:02:05.218Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"トップページに戻る (Fix)\"",
+        "target": {
+          "role": "link",
+          "name": "トップページに戻る (Fix)"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/work-funnel.e2e.ts::work%20funnel%20and%20recovery::returns%20to%20the%20home%20page%20from%20a%20404%20page",
+      "targetId": "mobile",
+      "instructionDigest": "a8c2b1866bd7245aa24e795c97335b624f150dc47710f723a9d96117cebdec1f",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "404ページの「トップページに戻る (Fix)」リンクをクリックし、トップページに正常に戻ることができました。",
+    "startPath": "/nonexistent-page-for-e2e",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "role": "heading",
+        "name": "I am Yamazun."
+      },
+      {
+        "text": "System Fixer / バキバキQA / Dirty Tester / Philosopher"
+      },
+      {
+        "text": "ソフトウェアテストをルーツに持ちつつ、System Fixerを目指しています。ソフトウェアだけでなく、組織構造や人間関係の不具合もFixします。"
+      },
+      {
+        "role": "link",
+        "name": "Profile"
+      },
+      {
+        "role": "link",
+        "name": "Me"
+      },
+      {
+        "role": "link",
+        "name": "タスマニアデビ男"
+      },
+      {
+        "role": "link",
+        "name": "Read \"Me\""
+      },
+      {
+        "text": "Social Links:"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "System Error... or Bug?"
+      },
+      {
+        "text": "お探しのページは見つかりませんでした。 System Fixerもまだこのリンクは直せていないようです。 （ごまに願いをかけてみてください）"
+      },
+      {
+        "role": "link",
+        "name": "トップページに戻る (Fix)"
+      },
+      {
+        "role": "document",
+        "name": "404 Not Found | Go!Go!やまずん"
+      }
+    ],
+    "endWaitMs": 11159,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

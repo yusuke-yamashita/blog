@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:01:36.095Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"登壇実績一覧\"",
+        "target": {
+          "role": "link",
+          "name": "登壇実績一覧"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/work-funnel.e2e.ts::work%20funnel%20and%20recovery::opens%20speaking%20engagements%20from%20%2Fwork%20with%20Profile%20marked%20active",
+      "targetId": "desktop",
+      "instructionDigest": "ed4fbd722974cae43bb1e3922d82100764922d31a434c59cc59cb8e18377008b",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "/work から「登壇実績一覧」リンクをクリックして /me/speaking_engagements（登壇実績ページ）に遷移し、Profileがアクティブになっていることを確認しました。",
+    "startPath": "/work",
+    "endPath": "/me/speaking_engagements",
+    "endAnchors": [
+      {
+        "role": "link",
+        "name": "profile"
+      },
+      {
+        "role": "link",
+        "name": "me"
+      },
+      {
+        "text": "登壇実績"
+      },
+      {
+        "role": "heading",
+        "name": "登壇実績"
+      },
+      {
+        "text": "過去の登壇資料や参加イベントの一覧です。"
+      },
+      {
+        "role": "heading",
+        "name": "2026年"
+      },
+      {
+        "text": "エンジニアアニメ発表会"
+      },
+      {
+        "role": "listitem",
+        "name": "タイトル: この世界の片隅で不自由や理不尽の中とどう生きるか"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "work"
+      },
+      {
+        "role": "heading",
+        "name": "お仕事のご依頼"
+      },
+      {
+        "role": "heading",
+        "name": "System Fixer/QA/コーチとしてのお仕事"
+      },
+      {
+        "text": "「なぜかうまくいかない」が続く。"
+      },
+      {
+        "text": "多くの場合、その原因は個人のスキルではなく、組織の構造、チームの関係性、開発プロセスといった要素が絡み合う「システム」そのものにあります。"
+      },
+      {
+        "text": "私は、QA・テストエンジニアとして現実の事実やリスクを見極める力と、ファシリテーションやコーチングによる対話の場づくりを掛け合わせ、ソフトウェアから開発組織全体まで、価値を届け続けるための仕組みづくりを支援します。"
+      },
+      {
+        "role": "heading",
+        "name": "ご提供できる役割：System Fixer"
+      },
+      {
+        "text": "組織やチームが抱える、根深く複雑な問題の「システム」そのものを修正します。 表面的な対処にとどまらず、組織が自律して回り続けるための土壌を整えます。"
+      }
+    ],
+    "endWaitMs": 11448,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

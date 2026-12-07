@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:06:48.450Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Go back\"",
+        "target": {
+          "role": "link",
+          "name": "Go back"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/posts-navigation.e2e.ts::posts%20navigation::restores%20the%20home%20page%20via%20Go%20back%20from%20the%20Featured%20post%20on%20initial%20load",
+      "targetId": "desktop",
+      "instructionDigest": "149191098a43bed2d31810563b38948fe520d13923351d154eeb184258ed2ae6",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "記事詳細ページから「Go back」リンクを押下し、トップページ（/）に正常に戻ることを確認しました。",
+    "startPath": "/posts/system-fixer",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "role": "heading",
+        "name": "I am Yamazun."
+      },
+      {
+        "text": "System Fixer / バキバキQA / Dirty Tester / Philosopher"
+      },
+      {
+        "text": "ソフトウェアテストをルーツに持ちつつ、System Fixerを目指しています。ソフトウェアだけでなく、組織構造や人間関係の不具合もFixします。"
+      },
+      {
+        "role": "link",
+        "name": "Me"
+      },
+      {
+        "role": "link",
+        "name": "タスマニアデビ男"
+      },
+      {
+        "role": "link",
+        "name": "Read \"Me\""
+      },
+      {
+        "text": "Social Links:"
+      },
+      {
+        "role": "image",
+        "name": "守り神のごま"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Go back"
+      },
+      {
+        "text": "System Fixerとは、ソフトウェア、組織、人間関係、文化的文脈を一つの巨大な「システム」と捉え、そこに潜む不整合や断絶（バグ）を解消し、機能不全に陥った現場を再起動させる専門職です。"
+      },
+      {
+        "text": "QAエンジニアとしての目的志向、テストエンジニアとしての観察眼と、アジャイルコーチや組織開発ファシリテーターの領域を横断するスキルを用い、システムが持続的に価値を生み出すための「修正（Fix）」を行います。"
+      },
+      {
+        "role": "link",
+        "name": "System Fixerに込めた思い（背景と経緯）はこちら"
+      },
+      {
+        "text": "System Fixerは、単なるトラブルシューティングや現状復帰（マイナスをゼロに戻すこと）を目的としません。以下の2つの思想に基づき、システムを再構築します。"
+      },
+      {
+        "role": "listitem",
+        "name": "金継ぎ: 壊れた箇所や不具合の歴史をあえて残しつつ、新しい価値を接合することで、以前よりも強固で味わい深いシステムへと昇華させます。"
+      },
+      {
+        "role": "listitem",
+        "name": "生成的な場の醸成: システムを無機質な統制下に置くのではなく、内側から自律的に秩序や価値が生まれる「生成的」な状態へ導きます。直した後も、予期せぬ良さが勝手に育っていくような「生きている場」を作ります(参考：クリストファー・アレグザンダー)。"
+      },
+      {
+        "role": "listitem",
+        "name": "テスター視点: 違和感や不穏な空気といった定性的な事象を「バグ」として言語化し、早期発見する能力に特化しています。"
+      }
+    ],
+    "endWaitMs": 11337,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

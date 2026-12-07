@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:06:50.443Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"WACATE2025年夏のポジションペーパー\"",
+        "target": {
+          "role": "link",
+          "name": "WACATE2025年夏のポジションペーパー"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/posts-navigation.e2e.ts::posts%20navigation::restores%20%2Ftags%2Fqa%20via%20Go%20back%20from%20the%20second%20tagged%20post%20on%20initial%20load",
+      "targetId": "mobile",
+      "instructionDigest": "347b884f145fc08d115052fcf4f5604b8d57f9ecd8ef26b62a341ac433792b10",
+      "paramsDigest": "d3f51b44409d84b6674219be845559c2846c4f663bcad52e62e02e0fba50ba88",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "タグ一覧（/tags/qa）から「WACATE2025年夏のポジションペーパー」の記事リンクを開き、記事詳細ページに遷移しました。",
+    "startPath": "/tags/qa",
+    "endPath": "/posts/wacate-positionpaper",
+    "endAnchors": [
+      {
+        "text": "Go back"
+      },
+      {
+        "text": "エンジニアとしては多分8年目です。 SaaS企業のQAエンジニアをしています。 大阪にいます。"
+      },
+      {
+        "text": "ソフトウェアテストが好きなのですが、最近は組織の対立を解消するファシリテーションや、コーチングなども興味があります。 今でもコーチングスクールに通ったりして、今後は伸ばしたいと思っています。"
+      },
+      {
+        "text": "このWACATEの前日にも会社のチームで関係性に関するシステムのワークをやったりしました。"
+      },
+      {
+        "text": "中堅と呼ばれ始める年代になってきて、自分以外のQAエンジニアやプログラマー・デザイナー・マネージャーなどがうまく働くための仕組み作りが必要になることがあります。 特にQAエンジニアがうまく働くために、自分はどう振る舞ったらいいのかを悩むことがあります。"
+      },
+      {
+        "text": "JSTQBなどを通じて、自分自身がある程度のレベルになってきたという実感はあります。 一方で、ソフトウェアテストやQAを牽引するようなトップレベルの実力があるかというとまだまだという感覚があります。 自分自身、どのフィールドで戦っていくかを迷っている段階にいます。 また、そのレベルに至れるかどうかも自信がありません。"
+      },
+      {
+        "text": "testingOsakaというコミュニティを運営したり、JaSST nanoというイベントのお世話をしていたりします。 それが高じてASTER会員になったりしました。 自分でも自分がやりたい勉強会を企画したりしています。"
+      },
+      {
+        "text": "WACATEのような楽しい実践の場を大阪でも実現したい。"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "link",
+        "name": "Home"
+      },
+      {
+        "role": "link",
+        "name": "posts"
+      },
+      {
+        "role": "link",
+        "name": "tags"
+      },
+      {
+        "role": "heading",
+        "name": "Tag:qa"
+      },
+      {
+        "text": "All the articles with the tag \"qa\"."
+      },
+      {
+        "role": "heading",
+        "name": "1人目QAの自己投影-誰かの”品質保証”が独立したソースへ変容してしまうとき"
+      },
+      {
+        "text": "1人目QAの成熟過程で起こる組織的な力学についての論考。QAエンジニアのルサンチマンに基づく自己投影や、テストの独立性が引き起こす「ソースとの断絶」を指摘し、対立から統合へ向かうためのシステムリーダーシップの必要性を紐解きます。"
+      },
+      {
+        "text": "WACATEのポジぺ"
+      }
+    ],
+    "endWaitMs": 11167,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

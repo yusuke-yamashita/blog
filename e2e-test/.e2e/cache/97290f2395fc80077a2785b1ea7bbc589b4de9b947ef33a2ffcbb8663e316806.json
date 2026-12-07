@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:01:36.887Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Tags（タグ一覧から探す）\"",
+        "target": {
+          "role": "link",
+          "name": "Tags（タグ一覧から探す）"
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap link \"qa\"",
+        "target": {
+          "role": "link",
+          "name": "qa"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/posts-navigation.e2e.ts::posts%20navigation::opens%20the%20qa%20tag%20archive%20from%20Posts%20with%20Posts%20marked%20active",
+      "targetId": "desktop",
+      "instructionDigest": "9289c870564c4e8230a7df9d0af46274903ee7d8089bffdc162b5f6a1e194097",
+      "paramsDigest": "7545594be6fea887176fd052ee0579aef10b8433b0c1c930dc63f4caa50262db",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "「Tags（タグ一覧から探す）」リンクを開き、タグ一覧から「qa」を選択して、qaタグのアーカイブページに遷移しました。",
+    "startPath": "/posts",
+    "endPath": "/tags/qa/",
+    "endAnchors": [
+      {
+        "role": "link",
+        "name": "posts"
+      },
+      {
+        "role": "link",
+        "name": "tags"
+      },
+      {
+        "text": "qa"
+      },
+      {
+        "role": "heading",
+        "name": "Tag:qa"
+      },
+      {
+        "text": "All the articles with the tag \"qa\"."
+      },
+      {
+        "role": "heading",
+        "name": "1人目QAの自己投影-誰かの”品質保証”が独立したソースへ変容してしまうとき"
+      },
+      {
+        "text": "1人目QAの成熟過程で起こる組織的な力学についての論考。QAエンジニアのルサンチマンに基づく自己投影や、テストの独立性が引き起こす「ソースとの断絶」を指摘し、対立から統合へ向かうためのシステムリーダーシップの必要性を紐解きます。"
+      },
+      {
+        "role": "heading",
+        "name": "WACATE2025年夏のポジションペーパー"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Posts (page 1)"
+      },
+      {
+        "role": "heading",
+        "name": "Posts"
+      },
+      {
+        "text": "All the articles I've posted."
+      },
+      {
+        "text": "Tags（タグ一覧から探す）"
+      },
+      {
+        "role": "heading",
+        "name": "集まりに立ち現れるランクと意味"
+      },
+      {
+        "text": "カンファレンスなどの集まりで無自覚に生じる「ランク」や「投影」の違和感を紐解き、役割から離脱してフラットな「ギャザリング」として出会い直すことの価値について綴ります。"
+      },
+      {
+        "role": "heading",
+        "name": "中心のある空間、生命が宿る場：gusuku Ashibinaa Osaka"
+      },
+      {
+        "text": "アールスリーインスティテュートの施設「gusuku Ashibinaa Osaka」が持つ空間の魅力を、クリストファー・アレグザンダーのパターン・ランゲージにおける「生命力」の観点から紐解きます。"
+      }
+    ],
+    "endWaitMs": 11155,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

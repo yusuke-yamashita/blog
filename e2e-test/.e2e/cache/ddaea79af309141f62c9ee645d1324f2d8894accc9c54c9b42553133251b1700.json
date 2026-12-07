@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:06:41.028Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"light\"",
+        "target": {
+          "role": "button",
+          "name": "light"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/theme.e2e.ts::theme::switches%20from%20light%20to%20dark%20theme",
+      "targetId": "desktop",
+      "instructionDigest": "18c7ff0b53b6a222db1df2f3f24021affae792720c4864306a490050cb309b44",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "ライトテーマからダークテーマへの切り替えボタン（#n22）を押し、テーマが正常にダークテーマに切り替わることを確認しました。",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "role": "listitem",
+        "name": "dark"
+      },
+      {
+        "role": "button",
+        "name": "dark"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "listitem",
+        "name": "light"
+      },
+      {
+        "role": "button",
+        "name": "light"
+      }
+    ],
+    "endWaitMs": 11425,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

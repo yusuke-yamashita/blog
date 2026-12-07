@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:06:44.444Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Go back\"",
+        "target": {
+          "role": "link",
+          "name": "Go back"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/search.e2e.ts::search::restores%20the%20search%20query%20via%20Go%20back%20after%20opening%20a%20result",
+      "targetId": "desktop",
+      "instructionDigest": "34c7990f3531f4a8713002098d72f8f384769323ed8c751ba752322686b32f67",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "記事詳細ページから「Go back」リンクを押して検索結果ページに戻り、検索クエリ「WACATE」が復元されていることを確認しました。",
+    "startPath": "/posts/wacate-positionpaper/",
+    "endPath": "/search/?q=WACATE",
+    "endAnchors": [
+      {
+        "role": "link",
+        "name": "Home"
+      },
+      {
+        "text": "search"
+      },
+      {
+        "role": "heading",
+        "name": "Search"
+      },
+      {
+        "text": "Search any article ..."
+      },
+      {
+        "role": "textbox",
+        "name": "Search",
+        "placeholder": "Search",
+        "value": "WACATE"
+      },
+      {
+        "role": "button",
+        "name": "Clear"
+      },
+      {
+        "role": "link",
+        "name": "WACATE2025年夏のポジションペーパー"
+      },
+      {
+        "text": "しています。 WACATEに求めること. WACATEのよう"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Go back"
+      },
+      {
+        "role": "heading",
+        "name": "WACATE2025年夏のポジションペーパー"
+      },
+      {
+        "text": "エンジニアとしては多分8年目です。 SaaS企業のQAエンジニアをしています。 大阪にいます。"
+      },
+      {
+        "text": "ソフトウェアテストが好きなのですが、最近は組織の対立を解消するファシリテーションや、コーチングなども興味があります。 今でもコーチングスクールに通ったりして、今後は伸ばしたいと思っています。"
+      },
+      {
+        "text": "このWACATEの前日にも会社のチームで関係性に関するシステムのワークをやったりしました。"
+      },
+      {
+        "text": "中堅と呼ばれ始める年代になってきて、自分以外のQAエンジニアやプログラマー・デザイナー・マネージャーなどがうまく働くための仕組み作りが必要になることがあります。 特にQAエンジニアがうまく働くために、自分はどう振る舞ったらいいのかを悩むことがあります。"
+      },
+      {
+        "text": "JSTQBなどを通じて、自分自身がある程度のレベルになってきたという実感はあります。 一方で、ソフトウェアテストやQAを牽引するようなトップレベルの実力があるかというとまだまだという感覚があります。 自分自身、どのフィールドで戦っていくかを迷っている段階にいます。 また、そのレベルに至れるかどうかも自信がありません。"
+      },
+      {
+        "text": "testingOsakaというコミュニティを運営したり、JaSST nanoというイベントのお世話をしていたりします。 それが高じてASTER会員になったりしました。 自分でも自分がやりたい勉強会を企画したりしています。"
+      }
+    ],
+    "endWaitMs": 11273,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}

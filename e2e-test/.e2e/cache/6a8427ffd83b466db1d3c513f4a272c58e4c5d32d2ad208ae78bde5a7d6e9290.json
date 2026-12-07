@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-07T09:02:29.717Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "resize",
+        "summary": "resize the viewport to 1280x900",
+        "size": {
+          "width": 1280,
+          "height": 900
+        }
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"dark\"",
+        "target": {
+          "role": "button",
+          "name": "dark"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/theme.e2e.ts::theme::switches%20back%20from%20system%20dark%20preference%20to%20light%20theme",
+      "targetId": "mobile",
+      "instructionDigest": "8181d819f9a659bc31f4e96e8e6cc4d3495547da3ec09147e64e30de10040a2a",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "google.generative-ai",
+      "model": "gemini-2.5-flash"
+    },
+    "summary": "ヘッダーのテーマ切替ボタンを押して、ダークテーマからライトテーマへの切り替えを確認しました。",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "role": "link",
+        "name": "Posts"
+      },
+      {
+        "role": "link",
+        "name": "Work"
+      },
+      {
+        "text": "Archives"
+      },
+      {
+        "text": "Search"
+      },
+      {
+        "text": "|"
+      },
+      {
+        "role": "listitem",
+        "name": "Posts"
+      },
+      {
+        "role": "listitem",
+        "name": "Profile"
+      },
+      {
+        "role": "listitem",
+        "name": "Work"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "button",
+        "name": "Open Menu"
+      }
+    ],
+    "endWaitMs": 11140,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "fb44b153bac529756765f7394711605b60ac4ae0f4084d31ed195ca8269590df",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "f9f49ed79c2662c7f6e0522da33af26cd0588919fce8b674530ba7c83e5d217c",
+      "agentContextDigest": "6b204dd9db826fa321dda124d9135fcce1a325201a41dbc27fa9680dd10d5ab0"
+    }
+  }
+}
