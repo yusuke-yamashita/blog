@@ -39,7 +39,7 @@ const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
 </main>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
+  function saveBackUrl() {
     const mainContent: HTMLElement | null =
       document.querySelector("#main-content");
     const backUrl = mainContent?.dataset?.backurl;
@@ -50,5 +50,8 @@ const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
         // Ignore storage errors in restricted browsing contexts
       }
     }
-  });
+  }
+
+  document.addEventListener("astro:page-load", saveBackUrl);
+  saveBackUrl();
 </script>
