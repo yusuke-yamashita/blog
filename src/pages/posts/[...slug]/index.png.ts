@@ -1,18 +1,18 @@
 import type { APIRoute } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import { getPath } from "@/utils/getPath";
+import postFilter from "@/utils/postFilter";
 import { generateOgImageForPost } from "@/utils/generateOgImages";
 import { SITE } from "@/config";
-
-export const prerender = true;
 
 export async function getStaticPaths() {
   if (!SITE.dynamicOgImage) {
     return [];
   }
 
-  const posts = await getCollection("blog").then(p =>
-    p.filter(({ data }) => !data.draft && !data.ogImage)
+  const posts = await getCollection(
+    "blog",
+    entry => postFilter(entry) && !entry.data.ogImage
   );
 
   return posts.map(post => ({

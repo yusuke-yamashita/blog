@@ -27,5 +27,8 @@ jobs:
           node-version: 24
           cache: "pnpm"
 
-      - name: Run pnpm audit
+      - name: Run pnpm audit (root)
         run: pnpm audit --audit-level=high
+
+      - name: Run pnpm audit (e2e-test)
+        run: pnpm --dir e2e-test audit --audit-level=high

@@ -1,26 +1,7 @@
 ---
 title: "やまずんについて"
+description: "大阪在住のSystem Fixer / QAエンジニア・やまずん（山下友輔）のプロフィール、経歴、専門分野、コミュニティ活動、連絡先。"
 ---
-
-<div class="mb-8 flex flex-col items-center">
-  <img
-    src="/assets/IconYamazun.png"
-    class="mb-3 h-48 w-48 rounded-full object-cover shadow-lg"
-    alt="Yusuke Yamashita"
-  />
-
-  <span class="text-sm opacity-80">
-    Illustrations by
-    <a
-      href="https://note.com/ranchero_58"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="text-link"
-    >
-      タスマニアデビ男
-    </a>
-  </span>
-</div>
 
 <div class="my-6 rounded border border-border px-4 py-3 text-center text-sm leading-relaxed">
   思考や哲学・登壇実績は <a href="/me" class="text-link font-semibold">Me</a> に、お仕事のご依頼・支援内容は <a href="/work" class="text-link font-semibold">Work</a> にまとめています。
@@ -42,7 +23,7 @@ _Handle: やまずん (Yamazun)_
 
 ## Core Identity
 
-### [System Fixer](/posts/system_fixer)
+### [System Fixer](/posts/system-fixer)
 
 既存の枠組み（QAやエンジニア）に囚われず、本質的な価値を追求するために「システム」の不具合（バグ）を修正する役割。  
 組織の断絶や不透明な関係性を「バグ」と捉え、対話と技術によって修正（Fix）します。

@@ -10,9 +10,10 @@ export interface Props {
     title: string;
     description?: string;
   };
+  breadcrumbLabel?: string;
 }
 
-const { frontmatter } = Astro.props;
+const { frontmatter, breadcrumbLabel } = Astro.props;
 ---
 
 <Layout
@@ -20,7 +21,7 @@ const { frontmatter } = Astro.props;
   description={frontmatter.description}
 >
   <Header />
-  <Breadcrumb />
+  <Breadcrumb currentLabel={breadcrumbLabel} />
   <main id="main-content" class="mx-auto w-full max-w-app px-4 pb-16">
     <h1 class="page-title mb-6">{frontmatter.title}</h1>
     <article class="app-prose max-w-app prose-img:border-0">

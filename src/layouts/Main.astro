@@ -2,20 +2,12 @@
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import { SITE } from "@/config";
 
-interface StringTitleProp {
-  pageTitle: string;
+export interface Props {
+  pageTitle: string | [string, string];
   pageDesc?: string;
 }
 
-interface ArrayTitleProp {
-  pageTitle: [string, string];
-  titleTransition: string;
-  pageDesc?: string;
-}
-
-export type Props = StringTitleProp | ArrayTitleProp;
-
-const { props } = Astro;
+const { pageTitle, pageDesc } = Astro.props;
 
 const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
 ---
@@ -26,15 +18,15 @@ const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
   id="main-content"
   class="mx-auto w-full max-w-app px-4 pb-4"
 >
-  {"titleTransition" in props ? (
+  {Array.isArray(pageTitle) ? (
     <h1 class="page-title">
-      {props.pageTitle[0]}
-      <span transition:name={props.titleTransition}>{props.pageTitle[1]}</span>
+      {pageTitle[0]}
+      <span>{pageTitle[1]}</span>
     </h1>
   ) : (
-    <h1 class="page-title">{props.pageTitle}</h1>
+    <h1 class="page-title">{pageTitle}</h1>
   )}
-  <p class="mt-2 mb-6 italic">{props.pageDesc}</p>
+  <p class="mt-2 mb-6 italic">{pageDesc}</p>
   <slot />
 </main>
 
@@ -52,6 +44,5 @@ const backUrl = SITE.showBackButton ? Astro.url.pathname : "/";
     }
   }
 
-  document.addEventListener("astro:page-load", saveBackUrl);
   saveBackUrl();
 </script>

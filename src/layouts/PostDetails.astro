@@ -5,7 +5,6 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Tag from "@/components/Tag.astro";
 import Datetime from "@/components/Datetime.astro";
-import EditPost from "@/components/EditPost.astro";
 import ShareLinks from "@/components/ShareLinks.astro";
 import BackButton from "@/components/BackButton.astro";
 import BackToTopButton from "@/components/BackToTopButton.astro";
@@ -21,8 +20,6 @@ export interface Props {
   posts: CollectionEntry<"blog">[];
 }
 
-export const prerender = true;
-
 const { post, posts } = Astro.props;
 
 const {
@@ -35,7 +32,6 @@ const {
   modDatetime,
   timezone,
   tags,
-  hideEditPost,
 } = post.data;
 
 const { Content } = await render(post);
@@ -54,7 +50,7 @@ if (!ogImageUrl && SITE.dynamicOgImage) {
   ogImageUrl = `${getPath(post.id, post.filePath)}/index.png`;
 }
 
-// Resolve OG image URL (or fallback to SITE.ogImage / default `og.png`)
+// Resolve OG image URL (or fallback to SITE.ogImage)
 const ogImage = ogImageUrl
   ? new URL(ogImageUrl, Astro.url.origin).href
   : undefined;
@@ -67,7 +63,7 @@ const layoutProps = {
   modDatetime,
   canonicalURL,
   ogImage,
-  scrollSmooth: true,
+  ogType: "article" as const,
 };
 
 /* ========== Prev/Next Posts ========== */
@@ -87,13 +83,12 @@ const nextPost =
     : null;
 
 /* ========== X Feedback URL ========== */
-// ▼ 追加: 記事の感想用URL生成
 const currentUrl = new URL(Astro.url.pathname, SITE.website).href;
 const feedbackParams = new URLSearchParams({
   text: "@55ymzn 記事読みました！\n",
   url: currentUrl,
 });
-const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString()}`;
+const feedbackUrl = `https://x.com/intent/post?${feedbackParams.toString()}`;
 ---
 
 <Layout {...layoutProps}>
@@ -107,21 +102,9 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
     ]}
     data-pagefind-body
   >
-    <h1 transition:name={slugifyStr(title)} class="page-title inline-block">
-      {title}
-    </h1>
+    <h1 class="page-title inline-block">{title}</h1>
     <div class="my-2 flex items-center gap-2">
       <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
-      <span
-        aria-hidden="true"
-        class:list={[
-          "max-sm:hidden",
-          { hidden: !SITE.editPost.enabled || hideEditPost },
-        ]}
-      >
-        |
-      </span>
-      <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
     <article
       id="article"
@@ -131,8 +114,6 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
     </article>
 
     <hr class="my-8 border-dashed" />
-
-    <EditPost class="sm:hidden" {hideEditPost} {post} />
 
     <ul class="mt-4 mb-8 sm:my-8">
       {tags.map(tag => (
@@ -196,30 +177,23 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
   <Footer />
 </Layout>
 
-<script is:inline data-astro-rerun>
-  /** Create a progress indicator
-   * at the top */
+<script>
+  /** Create a progress indicator at the top */
   function createProgressBar() {
-    // Create the main container div
     const progressContainer = document.createElement("div");
     progressContainer.className =
       "progress-container fixed top-0 z-10 h-1 w-full bg-background";
 
-    // Create the progress bar div
     const progressBar = document.createElement("div");
     progressBar.className = "progress-bar h-1 w-0 bg-accent";
     progressBar.id = "myBar";
 
-    // Append the progress bar to the progress container
     progressContainer.appendChild(progressBar);
-
-    // Append the progress container to the document body or any other desired parent element
     document.body.appendChild(progressContainer);
   }
   createProgressBar();
 
-  /** Update the progress bar
-   * when user scrolls */
+  /** Update the progress bar when user scrolls */
   function updateScrollProgress() {
     document.addEventListener("scroll", () => {
       const winScroll =
@@ -228,23 +202,21 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
         document.documentElement.scrollHeight -
         document.documentElement.clientHeight;
       const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-      if (document) {
-        const myBar = document.getElementById("myBar");
-        if (myBar) {
-          myBar.style.width = scrolled + "%";
-        }
+      const myBar = document.getElementById("myBar");
+      if (myBar) {
+        myBar.style.width = scrolled + "%";
       }
     });
   }
   updateScrollProgress();
 
-  /** Attaches links to headings in the document,
-   * allowing sharing of sections easily */
+  /** Attaches links to headings in the document, allowing sharing of sections easily */
   function addHeadingLinks() {
     const headings = Array.from(
-      document.querySelectorAll("h2, h3, h4, h5, h6")
+      document.querySelectorAll<HTMLElement>("h2, h3, h4, h5, h6")
     );
     for (const heading of headings) {
+      if (!heading.id) continue;
       heading.classList.add("group");
       const link = document.createElement("a");
       link.className =
@@ -260,8 +232,7 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
   }
   addHeadingLinks();
 
-  /** Attaches copy buttons to code blocks in the document,
-   * allowing users to copy code easily. */
+  /** Attaches copy buttons to code blocks in the document */
   function attachCopyButtons() {
     const copyButtonLabel = "Copy";
     const codeBlocks = Array.from(document.querySelectorAll("pre"));
@@ -270,24 +241,14 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
       const wrapper = document.createElement("div");
       wrapper.style.position = "relative";
 
-      // Check if --file-name-offset custom property exists
-      const computedStyle = getComputedStyle(codeBlock);
-      const hasFileNameOffset =
-        computedStyle.getPropertyValue("--file-name-offset").trim() !== "";
-
-      // Determine the top positioning class
-      const topClass = hasFileNameOffset
-        ? "top-(--file-name-offset)"
-        : "-top-3";
-
       const copyButton = document.createElement("button");
-      copyButton.className = `copy-code absolute end-3 ${topClass} rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium`;
+      copyButton.className =
+        "copy-code absolute end-3 -top-3 rounded bg-muted border border-muted px-2 py-1 text-xs leading-4 text-foreground font-medium";
       copyButton.textContent = copyButtonLabel;
       codeBlock.setAttribute("tabindex", "0");
       codeBlock.appendChild(copyButton);
 
-      // wrap codebock with relative parent element
-      codeBlock?.parentNode?.insertBefore(wrapper, codeBlock);
+      codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
       wrapper.appendChild(codeBlock);
 
       copyButton.addEventListener("click", async () => {
@@ -295,13 +256,12 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
       });
     }
 
-    async function copyCode(block, button) {
+    async function copyCode(block: HTMLPreElement, button: HTMLButtonElement) {
       const code = block.querySelector("code");
       const text = code?.innerText;
 
       await navigator.clipboard.writeText(text ?? "");
 
-      // visual feedback that task is completed
       button.innerText = "Copied";
 
       setTimeout(() => {
@@ -310,9 +270,4 @@ const feedbackUrl = `https://twitter.com/intent/tweet?${feedbackParams.toString(
     }
   }
   attachCopyButtons();
-
-  /* Go to page start after page swap */
-  document.addEventListener("astro:after-swap", () =>
-    window.scrollTo({ left: 0, top: 0, behavior: "instant" })
-  );
 </script>

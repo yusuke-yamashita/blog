@@ -1,4 +1,10 @@
 ---
+export interface Props {
+  currentLabel?: string;
+}
+
+const { currentLabel } = Astro.props;
+
 // Remove current url path and remove trailing slash if exists
 const currentUrlPath = Astro.url.pathname.replace(/\/+$/, "");
 
@@ -45,11 +51,13 @@ if (breadcrumbList[0] === "tags") {
       index + 1 === breadcrumbList.length ? (
         <li>
           <span
-            class:list={["capitalize opacity-75", { lowercase: isTagDetail }]}
+            class:list={[
+              "opacity-75",
+              { capitalize: !currentLabel, lowercase: isTagDetail },
+            ]}
             aria-current="page"
           >
-            {/* make the last part lowercase in Home > Tags > some-tag */}
-            {decodeURIComponent(breadcrumb)}
+            {currentLabel ?? decodeURIComponent(breadcrumb)}
           </span>
         </li>
       ) : (

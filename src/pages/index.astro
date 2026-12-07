@@ -173,6 +173,5 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
     }
   }
 
-  document.addEventListener("astro:page-load", saveIndexBackUrl);
   saveIndexBackUrl();
 </script>

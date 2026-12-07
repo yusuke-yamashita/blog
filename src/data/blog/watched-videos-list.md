@@ -9,14 +9,14 @@ tags:
 description: これまでみた動画をまとめる
 ---
 
-# この記事
+## この記事
 
 scrapみたいな扱いです。
 これまで見た動画を収集します。
 
-# 品質管理
+## 品質管理
 
-## 飯塚悦功プロジェクト
+### 飯塚悦功プロジェクト
 
 - [【超ISO】人と組織を賢くする品質管理 / 飯塚悦功 (2022.02.07公開) ](https://www.youtube.com/watch?v=K4-541vN1L0)
 - [【超ISO】「顧客満足」は正しいことなのですか？ / 飯塚悦功（2022.02.28公開）](https://www.youtube.com/watch?v=sLve7qKNdrM)
@@ -28,19 +28,19 @@ scrapみたいな扱いです。
 - [【超ISO・ISO 9001・品質管理】モノづくり大国日本のヒミツその2 飯塚 悦功](https://www.youtube.com/watch?v=lLA1tIdvxck&t=3s)
 - [【超ISO・ISO 9001・品質管理】モノづくり大国日本のヒミツその3 飯塚 悦功](https://www.youtube.com/watch?v=kUOVGz4lC8U&t=5s)
 
-# ソフトウェアテスト
+## ソフトウェアテスト
 
-## スクフェス新潟
+### スクフェス新潟
 
 - [What is G.O.O.D. Testing? And why is it Important for Everyone?](https://confengine.com/conferences/scrum-fest-niigata-2022/proposal/16413/good-testing-is-important-for-everyone-good)
 - [Reaching the “Big Picture” In Testing and Quality / テストと品質における「全体像（ビッグピクチャー）」への到達](https://confengine.com/conferences/scrum-fest-niigata-2023/proposal/18184/reaching-the-big-picture-in-testing-and-quality)
 - [The Boundaries of Testing / テストの境界](https://confengine.com/conferences/scrum-fest-niigata-2024/proposal/19808/the-boundaries-of-testing)
 
-## アジャイルテスティング
+### アジャイルテスティング
 
 - [Appendix A: What We´ve Learned Since Agile Testing - Janet Gregory and Lisa Crispin.](https://www.youtube.com/watch?v=FIJQPHNS5Jc)
 
-## 西康晴
+### 西康晴
 
 - [JaSST nano vol.13 #4「もうQAはいらないってホントなの？」](https://www.youtube.com/watch?v=aDdSKb5HKuU&pp=ygUKSmFTU1QgbmFubw%3D%3D)
 - [JaSST nano vol.12 #5「品質文化って何なの?」](https://youtu.be/-a3LiMmBqEw?si=ftvabnaXoECSR_6r)

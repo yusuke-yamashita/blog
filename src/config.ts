@@ -1,5 +1,5 @@
 export const SITE = {
-  website: "https://55ymzn.com/", // replace this with your deployed domain
+  website: "https://55ymzn.com/",
   author: "やまずん",
   profile: "https://55ymzn.com/",
   desc: "System Fixer/バキバキQA/Dirty Testerやまずんのサイトです。",
@@ -11,11 +11,6 @@ export const SITE = {
   scheduledPostMargin: 15 * 60 * 1000, // 15 minutes
   showArchives: true,
   showBackButton: true, // show back button in post detail
-  editPost: {
-    enabled: false,
-    text: "Edit page",
-    url: "https://github.com/yusuke-yamashita/blog/edit/main/",
-  },
   dynamicOgImage: true,
   dir: "ltr", // "rtl" | "auto"
   lang: "ja", // html lang code. Set this empty and default will be "en"

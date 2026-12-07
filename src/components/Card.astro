@@ -1,5 +1,4 @@
 ---
-import { slugifyStr } from "@/utils/slugify";
 import type { CollectionEntry } from "astro:content";
 import { getPath } from "@/utils/getPath";
 import Datetime from "./Datetime.astro";
@@ -12,10 +11,7 @@ const { variant = "h2", data, id, filePath } = Astro.props;
 
 const { title, description, pubDatetime, modDatetime, timezone } = data;
 
-const headerProps = {
-  style: { viewTransitionName: slugifyStr(title) },
-  class: "text-lg font-medium decoration-dashed hover:underline",
-};
+const headerClass = "text-lg font-medium decoration-dashed hover:underline";
 ---
 
 <li class="my-7 first:mt-0 last:mb-0">
@@ -24,9 +20,9 @@ const headerProps = {
     class="inline-block text-lg font-medium text-accent decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0"
   >
     {variant === "h2" ? (
-      <h2 {...headerProps}>{title}</h2>
+      <h2 class={headerClass}>{title}</h2>
     ) : (
-      <h3 {...headerProps}>{title}</h3>
+      <h3 class={headerClass}>{title}</h3>
     )}
   </a>
   <Datetime {pubDatetime} {modDatetime} {timezone} class="mt-1" />

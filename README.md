@@ -8,8 +8,9 @@
 ```text
 /
 ├── public/
-│   ├── _headers            # Cloudflare Pages のセキュリティヘッダー
-│   ├── assets/             # 固定パスで配信する画像（IconYamazun.png, og.png）
+│   ├── _headers            # Cloudflare Pages のセキュリティヘッダー（CSP 含む）
+│   ├── _redirects          # Cloudflare Pages の 301 リダイレクト設定
+│   ├── assets/             # 固定パスで配信する画像（og.png）
 │   ├── favgoma.svg         # ファビコン
 │   ├── pagefind/           # ビルド時に自動生成（.gitignore 対象）
 │   └── toggle-theme.js     # ライト / ダークテーマ切替スクリプト
@@ -20,6 +21,7 @@
 │   ├── assets/
 │   │   ├── fonts/          # OG 画像生成用フォント（ビルド時のみ使用）
 │   │   ├── icons/          # SVG アイコン
+│   │   ├── IconYamazun.png
 │   │   ├── goma.png
 │   │   └── yamazun_real4.jpg
 │   ├── components/

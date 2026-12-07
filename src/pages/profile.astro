@@ -1,6 +1,8 @@
 ---
-import { Content, frontmatter } from "../data/profile.md";
-import AboutLayout from "../layouts/AboutLayout.astro";
+import { Image } from "astro:assets";
+import { Content, frontmatter } from "@/data/profile.md";
+import iconYamazunImg from "@/assets/IconYamazun.png";
+import AboutLayout from "@/layouts/AboutLayout.astro";
 ---
 
 <AboutLayout
@@ -9,5 +11,25 @@ import AboutLayout from "../layouts/AboutLayout.astro";
     description: frontmatter.description,
   }}
 >
+  <div class="not-prose mb-8 flex flex-col items-center">
+    <Image
+      src={iconYamazunImg}
+      width={384}
+      height={384}
+      class="mb-3 h-48 w-48 rounded-full object-cover shadow-lg"
+      alt="Yusuke Yamashita"
+    />
+    <span class="text-sm opacity-80">
+      Illustrations by
+      <a
+        href="https://note.com/ranchero_58"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-link"
+      >
+        タスマニアデビ男
+      </a>
+    </span>
+  </div>
   <Content />
 </AboutLayout>

@@ -17,6 +17,7 @@ const { Content } = await render(entry);
 
 <AboutLayout
   frontmatter={{ title: entry.data.title, description: entry.data.description }}
+  breadcrumbLabel={entry.id === "index" ? undefined : entry.data.title}
 >
   <Content />
 </AboutLayout>

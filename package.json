@@ -15,7 +15,6 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
     "@resvg/resvg-js": "^2.6.2",
@@ -23,8 +22,6 @@
     "astro": "^7.4.14",
     "dayjs": "^1.11.23",
     "lodash.kebabcase": "^4.1.1",
-    "remark-collapse": "^0.1.2",
-    "remark-toc": "^9.0.0",
     "satori": "^0.64.3",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
@@ -32,7 +29,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@pagefind/default-ui": "^1.6.0",
-    "@shikijs/transformers": "^4.6.1",
     "@tailwindcss/typography": "^0.5.20",
     "@types/lodash.kebabcase": "^4.1.9",
     "@typescript-eslint/parser": "^8.74.0",

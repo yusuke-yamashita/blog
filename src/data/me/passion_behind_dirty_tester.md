@@ -1,5 +1,6 @@
 ---
 title: "Dirty Testerに込めた思い"
+description: "「Dirty Tester」という異名に込めた経緯と、泥臭く現場に向き合うテスターとしての在り方。"
 ---
 
 ## はじめに

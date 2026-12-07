@@ -14,9 +14,25 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+      # satori is 0.x where minor versions may contain breaking changes
       - dependency-name: "satori"
         update-types:
           - "version-update:semver-minor"
+
+  - package-ecosystem: "npm"
+    directory: "/e2e-test"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      e2e-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
 
   - package-ecosystem: "github-actions"
     directory: "/"
