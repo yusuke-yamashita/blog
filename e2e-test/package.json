@@ -1,0 +1,19 @@
+{
+  "name": "blog-e2e-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "doctor": "e2e doctor --check-model",
+    "explore": "e2e explore",
+    "explore:client": "e2e explore --agent client",
+    "explore:mobile": "e2e explore --target mobile",
+    "test": "e2e run",
+    "test:cached": "e2e run --strict-cache"
+  },
+  "devDependencies": {
+    "@ai-sdk/google": "^4.0.133",
+    "@e2e-dev/web": "^0.17.2",
+    "ai": "^7.1.1",
+    "e2e": "^0.26.1"
+  }
+}

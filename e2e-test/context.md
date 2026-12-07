@@ -1,0 +1,25 @@
+# Go!Go!やまずん サイト仕様（前提コンテキスト）
+
+- **概要**: やまずん（山下友輔 / System Fixer・QA・コーチ）の個人サイト兼ブログ。Astro + Pagefind による完全静的 MPA（SPA 遷移なし、ログイン・DB・サイト内問い合わせフォームなし）。
+- **ヘッダーナビ**:
+  - `Posts`（`/posts`、`/tags/*` でもアクティブ表示）
+  - `Profile`（`/profile`、`/me/*` でもアクティブ表示）
+  - `Work`（`/work`）
+  - `Archives`（`/archives`、PC 幅はアイコン表示）
+  - `Search`（`/search`、アイコン表示）
+  - テーマ切替ボタン（ライト / ダーク、`localStorage` に保存）
+  - モバイル幅ではハンバーガーボタン（`#menu-btn`）内に収納
+- **主要ページ**:
+  - `/`: ヒーロー（CTA: `Work / ご依頼` → `/work`、`Read "Me"` → `/me`、本文リンク `Profile` / `Me`、SNS リンク）、Featured / Recent Posts
+  - `/posts`・`/posts/[page]`: ブログ記事一覧（1 ページ 4 件）
+  - `/posts/[slug]`: 記事詳細（見出し `#` リンク、コード Copy ボタン、読了プログレスバー、Back To Top、`Go back` ボタン）
+  - `/tags`・`/tags/[tag]`: タグ一覧・タグ別記事一覧
+  - `/archives`: 年月別アーカイブ
+  - `/search`: Pagefind 静的検索。**インデックス対象は `/posts/*` の記事本文のみ**（`/profile`・`/work`・`/me` は対象外）。検索語は URL の `?q=` と同期。
+  - `/profile`: 経歴・専門分野・外部メディア掲載
+  - `/work`: 仕事依頼案内（System Fixer / QA & テスト支援 / 各種コーチング / 講演・執筆）。詳細ページは `/work/software_testing_service`、`/work/profile_as_coach`。システムコーチング®の単体依頼は 2026/11/25 から一時休止中（他支援との併用のみ）。
+  - `/me`・`/me/[id]`: 思考・哲学・MVV・登壇実績（`/me/speaking_engagements`）等
+  - `/404`: 404 ページ
+- **意図された仕様**:
+  - 問い合わせ導線は `/work` 内の**外部 Google フォーム**（別タブ `target="_blank"`）または各種 SNS の DM。
+  - 記事詳細の `Go back` ボタンは、直前に開いた `/`・一覧ページ・`/search?q=...` を `sessionStorage` の `backUrl` から復元する。
