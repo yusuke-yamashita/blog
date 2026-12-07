@@ -25,20 +25,20 @@ export const SOCIALS: Social[] = [
   },
   {
     name: "Zenn",
-    href: "https://zenn.dev/55_ymzn", // ZennのURL
-    linkTitle: `${SITE.title}`,
+    href: "https://zenn.dev/55_ymzn",
+    linkTitle: `${SITE.title} on Zenn`,
     icon: IconZenn,
   },
   {
     name: "Hatena",
-    href: "https://yy-world.hatenadiary.com", // はてなのURL
-    linkTitle: `${SITE.title}`,
+    href: "https://yy-world.hatenadiary.com",
+    linkTitle: `${SITE.title} on Hatena`,
     icon: IconHatena,
   },
   {
     name: "Note",
-    href: "https://note.com/55_ymzn", // noteのURL
-    linkTitle: `${SITE.title}hate`,
+    href: "https://note.com/55_ymzn",
+    linkTitle: `${SITE.title} on note`,
     icon: IconNote,
   },
   {

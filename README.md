@@ -1,152 +1,86 @@
-# やまずんのブログ
+# Go!Go!やまずん
 
-山下 友輔 (やまずん) の個人ブログのソースコードリポジトリです。  
-このブログは、[AstroPaper](https://github.com/satnaing/astro-paper) というテンプレートをベースに構築されています。
+山下 友輔（やまずん）の個人サイト兼ブログ（<https://55ymzn.com/>）のリポジトリです。  
+[AstroPaper](https://github.com/satnaing/astro-paper) をベースに構築し、Cloudflare Pages へデプロイしています。
 
-> 以降のドキュメントは、ベースとなった AstroPaper の公式マニュアルです。  
-> 開発時のコマンド（ローカルサーバーの起動など）のカンペとして残しています。
+## ディレクトリ構成
 
----
-
-## 🚀 Project Structure
-
-Inside of AstroPaper, you'll see the following folders and files:
-
-```bash
+```text
 /
 ├── public/
-│   ├── assets/
-|   ├── pagefind/ # auto-generated when build
-│   └── favicon.svg
-│   └── astropaper-og.jpg
-│   └── favicon.svg
-│   └── toggle-theme.js
+│   ├── _headers            # Cloudflare Pages のセキュリティヘッダー
+│   ├── assets/             # 固定パスで配信する画像（IconYamazun.png, og.png）
+│   ├── favgoma.svg         # ファビコン
+│   ├── pagefind/           # ビルド時に自動生成（.gitignore 対象）
+│   └── toggle-theme.js     # ライト / ダークテーマ切替スクリプト
+├── scripts/
+│   └── check-links.mjs     # ビルド成果物の内部リンク・アセット検証
+├── e2e-test/               # 独立した E2E テスト環境
 ├── src/
 │   ├── assets/
-│   │   └── icons/
-│   │   └── images/
+│   │   ├── fonts/          # OG 画像生成用フォント（ビルド時のみ使用）
+│   │   ├── icons/          # SVG アイコン
+│   │   ├── goma.png
+│   │   └── yamazun_real4.jpg
 │   ├── components/
 │   ├── data/
-│   │   └── blog/
-│   │       └── some-blog-posts.md
+│   │   ├── blog/           # ブログ記事（/posts/*）
+│   │   ├── me/             # 思考・哲学・登壇実績（/me/*）
+│   │   ├── work/           # 仕事依頼案内（/work/*）
+│   │   └── profile.md      # プロフィール（/profile）
 │   ├── layouts/
-│   └── pages/
-│   └── styles/
-│   └── utils/
-│   └── config.ts
-│   └── constants.ts
-│   └── content.config.ts
+│   ├── pages/
+│   ├── styles/
+│   ├── utils/
+│   ├── config.ts           # サイト設定
+│   ├── constants.ts        # SNS / シェアリンク設定
+│   └── content.config.ts   # コンテンツコレクション定義
 └── astro.config.ts
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 技術スタック
 
-Any static assets, like images, can be placed in the `public/` directory.
+- **Framework**: [Astro](https://astro.build/)（Node.js 24 / pnpm）
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Search**: [Pagefind](https://pagefind.app/)
+- **OG Image**: [Satori](https://github.com/vercel/satori) + `@resvg/resvg-js`
+- **Icons**: [Tabler Icons](https://tabler.io/icons)
+- **Lint / Format**: [ESLint](https://eslint.org/) / [Prettier](https://prettier.io/)
+- **Hosting**: [Cloudflare Pages](https://pages.cloudflare.com/)
 
-All blog posts are stored in `src/data/blog` directory.
+## 開発コマンド
 
-## 📖 Documentation
+Node.js のバージョンは `.node-version`（24）を使用します。
 
-Documentation can be read in two formats\_ _markdown_ & _blog post_.
+| Command                 | Action                                                   |
+| :---------------------- | :------------------------------------------------------- |
+| `pnpm install`          | 依存パッケージをインストール                             |
+| `pnpm run dev`          | ローカル開発サーバーを起動（`http://localhost:4321`）    |
+| `pnpm run build`        | 型チェック・ビルド・Pagefind インデックス生成（`dist/`） |
+| `pnpm run preview`      | `dist/` のビルド結果をローカルでプレビュー               |
+| `pnpm run check:links`  | `dist/` 内の内部リンク・アンカー・アセット参照を検証     |
+| `pnpm run lint`         | ESLint でコードチェック                                  |
+| `pnpm run format:check` | Prettier でフォーマット確認                              |
+| `pnpm run format`       | Prettier で自動整形                                      |
+| `pnpm run sync`         | Astro の型定義ファイルを生成                             |
 
-- Configuration - [markdown](src/data/blog/how-to-configure-astropaper-theme.md) | [blog post](https://astro-paper.pages.dev/posts/how-to-configure-astropaper-theme/)
-- Add Posts - [markdown](src/data/blog/adding-new-post.md) | [blog post](https://astro-paper.pages.dev/posts/adding-new-posts-in-astropaper-theme/)
-- Customize Color Schemes - [markdown](src/data/blog/customizing-astropaper-theme-color-schemes.md) | [blog post](https://astro-paper.pages.dev/posts/customizing-astropaper-theme-color-schemes/)
-- Predefined Color Schemes - [markdown](src/data/blog/predefined-color-schemes.md) | [blog post](https://astro-paper.pages.dev/posts/predefined-color-schemes/)
+### E2E テスト
 
-## 💻 Tech Stack
+`e2e-test/` は独立したパッケージ構成になっています。利用する場合は `e2e-test/.env.example` を参考に `e2e-test/.env` を作成し、`e2e-test/` ディレクトリ内で `pnpm install` のうえ実行してください。
 
-**Main Framework** - [Astro](https://astro.build/)  
-**Type Checking** - [TypeScript](https://www.typescriptlang.org/)  
-**Styling** - [TailwindCSS](https://tailwindcss.com/)  
-**UI/UX** - [Figma Design File](https://www.figma.com/community/file/1356898632249991861)  
-**Static Search** - [FuseJS](https://pagefind.app/)  
-**Icons** - [Tablers](https://tabler-icons.io/)  
-**Code Formatting** - [Prettier](https://prettier.io/)  
-**Deployment** - [Cloudflare Pages](https://pages.cloudflare.com/)  
-**Illustration in About Page** - [https://freesvgillustration.com](https://freesvgillustration.com/)  
-**Linting** - [ESLint](https://eslint.org)
+## 環境変数（任意）
 
-## 👨🏻‍💻 Running Locally
-
-You can start using this project locally by running the following command in your desired directory:
-
-```bash
-# pnpm
-pnpm create astro@latest --template satnaing/astro-paper
-
-# npm
-npm create astro@latest -- --template satnaing/astro-paper
-
-# yarn
-yarn create astro --template satnaing/astro-paper
-
-# bun
-bun create astro@latest -- --template satnaing/astro-paper
-```
-
-Then start the project by running the following commands:
+Google Search Console の所有権確認タグを出力する場合は `.env` に設定します。
 
 ```bash
-# install dependencies if you haven't done so in the previous step.
-pnpm install
-
-# start running the project
-pnpm run dev
-```
-
-As an alternative approach, if you have Docker installed, you can use Docker to run this project locally. Here's how:
-
-```bash
-# Build the Docker image
-docker build -t astropaper .
-
-# Run the Docker container
-docker run -p 4321:80 astropaper
-```
-
-## Google Site Verification (optional)
-
-You can easily add your [Google Site Verification HTML tag](https://support.google.com/webmasters/answer/9008080#meta_tag_verification&zippy=%2Chtml-tag) in AstroPaper using an environment variable. This step is optional. If you don't add the following environment variable, the google-site-verification tag won't appear in the HTML `<head>` section.
-
-```bash
-# in your environment variable file (.env)
 PUBLIC_GOOGLE_SITE_VERIFICATION=your-google-site-verification-value
 ```
 
-> See [this discussion](https://github.com/satnaing/astro-paper/discussions/334#discussioncomment-10139247) for adding AstroPaper to the Google Search Console.
+## 参考ドキュメント
 
-## 🧞 Commands
+ベーステンプレートの仕様は [AstroPaper 公式ドキュメント](https://astro-paper.pages.dev/) を参照してください。
 
-All commands are run from the root of the project, from a terminal:
+## ライセンス
 
-> **_Note!_** For `Docker` commands we must have it [installed](https://docs.docker.com/engine/install/) in your machine.
-
-| Command                              | Action                                                                                                                           |
-| :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`                       | Installs dependencies                                                                                                            |
-| `pnpm run dev`                       | Starts local dev server at `localhost:4321`                                                                                      |
-| `pnpm run build`                     | Build your production site to `./dist/`                                                                                          |
-| `pnpm run preview`                   | Preview your build locally, before deploying                                                                                     |
-| `pnpm run format:check`              | Check code format with Prettier                                                                                                  |
-| `pnpm run format`                    | Format codes with Prettier                                                                                                       |
-| `pnpm run sync`                      | Generates TypeScript types for all Astro modules. [Learn more](https://docs.astro.build/en/reference/cli-reference/#astro-sync). |
-| `pnpm run lint`                      | Lint with ESLint                                                                                                                 |
-| `docker compose up -d`               | Run AstroPaper on docker, You can access with the same hostname and port informed on `dev` command.                              |
-| `docker compose run app npm install` | You can run any command above into the docker container.                                                                         |
-| `docker build -t astropaper .`       | Build Docker image for AstroPaper.                                                                                               |
-| `docker run -p 4321:80 astropaper`   | Run AstroPaper on Docker. The website will be accessible at `http://localhost:4321`.                                             |
-
-> **_Warning!_** Windows PowerShell users may need to install the [concurrently package](https://www.npmjs.com/package/concurrently) if they want to [run diagnostics](https://docs.astro.build/en/reference/cli-reference/#astro-check) during development (`astro check --watch & astro dev`). For more info, see [this issue](https://github.com/satnaing/astro-paper/issues/113).
-
-## ✨ Feedback & Suggestions
-
-If you have any suggestions/feedback, you can contact me via [my email](mailto:contact@satnaing.dev). Alternatively, feel free to open an issue if you find bugs or want to request new features.
-
-## 📜 License
-
-Licensed under the MIT License, Copyright © 2025
-
----
-
-Made with 🤍 by [Sat Naing](https://satnaing.dev) 👨🏻‍💻 and [contributors](https://github.com/satnaing/astro-paper/graphs/contributors).
+ベーステンプレート [AstroPaper](https://github.com/satnaing/astro-paper)（Copyright © 2023 Sat Naing）の [MIT License](./LICENSE) に準拠します。
