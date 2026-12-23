@@ -29,6 +29,7 @@ export default defineConfig({
     build: {
       assetsInlineLimit: 0, // すべてのアセットのインライン化を禁止する
       cssCodeSplit: true, // CSSを分割して外部ファイル化する
+      sourcemap: false, // 本番ビルドにソースマップを含めない
     },
     optimizeDeps: {
       exclude: ["@resvg/resvg-js"],
