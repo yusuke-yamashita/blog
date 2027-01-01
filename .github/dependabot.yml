@@ -22,6 +22,13 @@ updates:
           - "minor"
           - "patch"
     ignore:
+      # typescript 7.x は @astrojs/check (^5.0.0 || ^6.0.0) および
+      # typescript-eslint / @typescript-eslint/parser (>=4.8.4 <6.1.0) の
+      # peerDependencies と衝突するためメジャー更新を除外する
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
+      # その他のパッケージも破壊的変更の検証を手動で行うためメジャー更新を除外
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"

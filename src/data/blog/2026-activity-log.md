@@ -47,21 +47,21 @@ tags:
 
 2026年は、Docswellに公開したスライドだけでも12本、LT・パネル・コミュニティ勉強会を含めると月1本以上のペースで発表の場に立った。
 
-| 時期 | イベント | タイトル・内容 | 資料 |
-| --- | --- | --- | --- |
-| 3月7日 | Scrum Fest Fukuoka 2026 | System Fixer - 組織へシフトレフトさせるQAの在り方 | [Docswell](https://www.docswell.com/s/55ymzn/ZPR8G1-scrumfukuoka2026) |
-| 3月21日 | PHPerKaigi 2026 | 「マネジメントシステムに魂を入れる」PHPerBookRevue | [Docswell](https://www.docswell.com/s/55ymzn/KQ23VW-phperkaigi2026) |
-| 5月9日 | Scrum Fest Niigata 2026 | コーチングで皆の内なる「品質への関心」を探しに行こう | [Docswell](https://www.docswell.com/s/55ymzn/K4NY2Q-ScrumFestNiigata2026) |
-| 5月20日 | Yokohama North Meetup #16 | テスト中に死を感じた時 | [Docswell](https://www.docswell.com/s/55ymzn/KE184R-yokohama-north16) |
-| 7月21日 | JaSST nano #53 | ソース原理を JaSST nano 2ndシーズンの立ち上がりから学ぼう | [Docswell](https://www.docswell.com/s/55ymzn/57N1YV-jasstnano53) |
-| 7月24日 | 第五回 唐揚げ会 | “失敗”することに 失敗した | [Docswell](https://www.docswell.com/s/55ymzn/ZL39GG-karaage5) |
-| 7月27日 | システム思考関連LT | システム思考のレンズでテストを考える 〜「時間的遅れ」と「情報の流れ」〜 | [Docswell](https://www.docswell.com/s/55ymzn/KGNJ24-systemthinking20260727) |
-| 8月5日 | Management & AI Commons Osaka #9 | コーチングってなんなの？ | [Docswell](https://www.docswell.com/s/55ymzn/Z1QW12-what_is_coaching) |
-| 8月25日 | 【ORION】ITイベント何参加してる？LT会 | 「発表者」という参加の方法 | [Docswell](https://www.docswell.com/s/55ymzn/Z9NLE1-2026-08-25-192400) |
-| 9月12日 | スクラムフェス三河 2026 | ソフトウェアテストを検査しよう | [Docswell](https://www.docswell.com/s/55ymzn/K7N3R2-scrumfestmikawa2026) |
-| 10月24日 | スクラム祭り2026（鹿児島トラック） | 違和感のぬかるみにとどまる | [Docswell](https://www.docswell.com/s/55ymzn/K8NEJP-scrumatkagoshima2026) |
-| 10月24日 | スクラム祭り2026（沖縄トラック） | ありふれた地域コミュニティに何者でもない自分で関わる | [Docswell](https://www.docswell.com/s/55ymzn/Z3JQ21-scrumatokinawa2026) |
-| 11月 | エンジニアアニメ | この世界の片隅で不自由や理不尽とどう生きるか | [はてなブログ](https://yy-world.hatenadiary.com/entry/2026/11/05/215211) |
+| 時期     | イベント                              | タイトル・内容                                                          | 資料                                                                        |
+| -------- | ------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 3月7日   | Scrum Fest Fukuoka 2026               | System Fixer - 組織へシフトレフトさせるQAの在り方                       | [Docswell](https://www.docswell.com/s/55ymzn/ZPR8G1-scrumfukuoka2026)       |
+| 3月21日  | PHPerKaigi 2026                       | 「マネジメントシステムに魂を入れる」PHPerBookRevue                      | [Docswell](https://www.docswell.com/s/55ymzn/KQ23VW-phperkaigi2026)         |
+| 5月9日   | Scrum Fest Niigata 2026               | コーチングで皆の内なる「品質への関心」を探しに行こう                    | [Docswell](https://www.docswell.com/s/55ymzn/K4NY2Q-ScrumFestNiigata2026)   |
+| 5月20日  | Yokohama North Meetup #16             | テスト中に死を感じた時                                                  | [Docswell](https://www.docswell.com/s/55ymzn/KE184R-yokohama-north16)       |
+| 7月21日  | JaSST nano #53                        | ソース原理を JaSST nano 2ndシーズンの立ち上がりから学ぼう               | [Docswell](https://www.docswell.com/s/55ymzn/57N1YV-jasstnano53)            |
+| 7月24日  | 第五回 唐揚げ会                       | “失敗”することに 失敗した                                               | [Docswell](https://www.docswell.com/s/55ymzn/ZL39GG-karaage5)               |
+| 7月27日  | システム思考関連LT                    | システム思考のレンズでテストを考える 〜「時間的遅れ」と「情報の流れ」〜 | [Docswell](https://www.docswell.com/s/55ymzn/KGNJ24-systemthinking20260727) |
+| 8月5日   | Management & AI Commons Osaka #9      | コーチングってなんなの？                                                | [Docswell](https://www.docswell.com/s/55ymzn/Z1QW12-what_is_coaching)       |
+| 8月25日  | 【ORION】ITイベント何参加してる？LT会 | 「発表者」という参加の方法                                              | [Docswell](https://www.docswell.com/s/55ymzn/Z9NLE1-2026-08-25-192400)      |
+| 9月12日  | スクラムフェス三河 2026               | ソフトウェアテストを検査しよう                                          | [Docswell](https://www.docswell.com/s/55ymzn/K7N3R2-scrumfestmikawa2026)    |
+| 10月24日 | スクラム祭り2026（鹿児島トラック）    | 違和感のぬかるみにとどまる                                              | [Docswell](https://www.docswell.com/s/55ymzn/K8NEJP-scrumatkagoshima2026)   |
+| 10月24日 | スクラム祭り2026（沖縄トラック）      | ありふれた地域コミュニティに何者でもない自分で関わる                    | [Docswell](https://www.docswell.com/s/55ymzn/Z3JQ21-scrumatokinawa2026)     |
+| 11月     | エンジニアアニメ                      | この世界の片隅で不自由や理不尽とどう生きるか                            | [はてなブログ](https://yy-world.hatenadiary.com/entry/2026/11/05/215211)    |
 
 このほか、2月・7月の「ゆるふわWebQAラジオ」や、10月・12月のVoicy出演など音声での発信も行った。
 
